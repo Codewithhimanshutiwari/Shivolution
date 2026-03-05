@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Installation, Maintenance & Consultancy Services | Shivolution</title>
+    <meta name="description" content="Professional solar installation, maintenance, consultancy, manufacturing, trading and renewable energy research services by Shivolution. ISO certified, 24/7 support.">
+    <meta name="keywords" content="solar installation services, solar maintenance services, solar consultancy services, solar project services, renewable energy services, solar manufacturing, solar trading india">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="images/logo-new.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:ital,wght@0,300;0,400;0,600;0,800;1,300&display=swap" rel="stylesheet">
+
+        <style>
+        :root {
+            --silver: #999;
+            --silver-dim: #666;
+            --silver-bright: #ccc;
+            --glass: rgba(255,255,255,0.05);
+            --glass-border: rgba(150,150,150,0.25);
+            --text-muted: rgba(255,255,255,0.7);
+            overflow-x: hidden;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow-x: hidden; background: #000; color: #fff; }
+
+        /* ── BACKGROUNDS ── */
+        .cosmic-background { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; background: radial-gradient(ellipse at center, #1e1e1e 0%, #0d0d0d 70%, #000 100%); }
+        .milky-way { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url('images/hero.png'); background-size: cover; background-position: center; background-attachment: fixed; opacity: 0.55; filter: brightness(0.65); z-index: -1; }
+        .stars-layer { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: radial-gradient(2px 2px at 20% 30%, white, transparent), radial-gradient(2px 2px at 60% 70%, white, transparent), radial-gradient(1px 1px at 50% 50%, white, transparent), radial-gradient(1px 1px at 80% 10%, white, transparent), radial-gradient(2px 2px at 90% 60%, white, transparent), radial-gradient(1px 1px at 33% 50%, white, transparent), radial-gradient(1px 1px at 66% 30%, white, transparent); background-repeat: repeat; background-size: 250px 250px; animation: twinkle 4s ease-in-out infinite; z-index: -1; }
+        @keyframes twinkle { 0%,100%{opacity:.4} 50%{opacity:.9} }
+
+        /* ── SEARCH ── */
+        .search-bar-container { background: transparent; padding: 15px 0; position: relative; z-index: 100; }
+        .search-wrapper { max-width: 600px; margin: 0 auto; padding: 0 20px; position: relative; }
+        .search-box { width: 100%; background: transparent; border: 2px solid rgba(150,150,150,.3); border-radius: 50px; padding: 12px 50px 12px 20px; color: #fff; font-size: 15px; transition: all .3s; font-family: 'Exo 2', sans-serif; }
+        .search-box:focus { outline: none; border-color: var(--silver); background: rgba(150,150,150,.15); box-shadow: 0 0 20px rgba(150,150,150,.3); }
+        .search-box::placeholder { color: rgba(255,255,255,.45); }
+        .search-icon { position: absolute; right: 35px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,.6); pointer-events: none; }
+        .search-results { position: absolute; top: 100%; left: 20px; right: 20px; background: rgba(25,25,25,.96); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 15px; margin-top: 10px; max-height: 300px; overflow-y: auto; display: none; z-index: 1001; }
+        .search-results.active { display: block; }
+        .search-result-item { padding: 15px 20px; border-bottom: 1px solid rgba(150,150,150,.1); cursor: pointer; transition: all .3s; display: flex; align-items: center; gap: 15px; }
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-item:hover { background: rgba(150,150,150,.15); padding-left: 25px; }
+        .search-result-icon { color: var(--silver); font-size: 18px; min-width: 20px; }
+        .search-result-title { color: #fff; font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+        .search-result-desc { color: rgba(255,255,255,.55); font-size: 12px; }
+        .no-results { padding: 20px; text-align: center; color: rgba(255,255,255,.55); font-size: 14px; }
+
+        /* ── TOP LOGO ── */
+        .top-logo-section { padding: 40px 20px;  display: flex; justify-content: center; align-items: center; min-height: 200px; }
+        .top-logo { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; width: 100%; max-width: 600px; margin: 0 auto; }
+        .top-logo-wrapper { position: relative; width: 180px; height: 180px; flex-shrink: 0; }
+        .top-logo-circle { width: 180px; height: 180px; border-radius: 50%; overflow: hidden; position: relative; z-index: 2; }
+        .top-logo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .founder-name-section { text-align: center; }
+        .founder-label { font-size: 14px; color: #fff; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; font-weight: 700; }
+        .founder-name sup { font-size: 16px; margin-left: 2px; top: -0.8em; }
+        .founder-label sup { font-size: 11px; }
+
+        /* ── NAV — blogs/about style (white) ── */
+        .nav-menu { background: transparent; padding: 15px 0; position: relative; z-index: 999; transition: all 0.3s ease; }
+        .nav-menu.scrolled { position: fixed; top: 0; left: 0; right: 0; background: transparent; }        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: center; align-items: center; position: relative; }
+        .nav-menu.scrolled .nav-container { justify-content: space-between; }
+        .nav-logo { display: none; align-items: center; gap: 12px; }
+        .nav-menu.scrolled .nav-logo { display: flex; }
+        .nav-logo-wrapper { width: 70px; height: 70px; flex-shrink: 0; }
+        .nav-logo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+        .nav-founder-name { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; color: rgba(255,255,255,0.85); }
+        .nav-founder-name sup { font-size: 10px; }
+        .nav-menu-center { flex: 1; justify-content: center; }
+        .nav-menu.scrolled .nav-menu-center { flex: 0; }
+        .nav-toggle { display: none; background: transparent; border: 2px solid rgba(255,255,255,0.4); color: #fff; font-size: 22px; padding: 4px 13px; border-radius: 5px; cursor: pointer; transition: all 0.3s; }
+        .nav-toggle:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+        .nav-menu ul { list-style: none; display: flex; justify-content: center; gap: 45px; margin: 0; padding: 0; }
+        .nav-menu a { color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; position: relative; }
+        .nav-menu a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #fff, #999); transition: width 0.3s; }
+        .nav-menu a:hover::after, .nav-menu a.active::after { width: 100%; }
+        .nav-menu a:hover { color: #fff; text-shadow: 0 0 15px rgba(255,255,255,0.6); }
+        @media(max-width:992px) {
+            .nav-container { justify-content: center; }
+            .nav-menu { padding: 0 !important; }
+            .nav-menu.scrolled .nav-toggle { display: block; }
+            .nav-menu ul { position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,10,10,0.97); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); flex-direction: column; gap: 0; max-height: 0; overflow: hidden; transition: max-height 0.5s; padding: 0; border-top: 1px solid rgba(255,255,255,0.12); margin-top: 12px; }
+            .nav-menu ul.active { max-height: 500px; padding: 20px 0; }
+            .nav-menu li { padding: 10px 0; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.06); }
+            .services-hero h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .service-img-wrapper { height: 300px; }
+            .top-logo-wrapper, .top-logo-circle { width: 150px; height: 150px; }
+        }
+
+        /* ── HERO ── */
+        .services-hero { min-height: 42vh; display: flex; align-items: center; justify-content: center; position: relative; padding: 20px 20px; text-align: center; }
+        .services-hero h1 { font-size: 3.8rem; font-weight: 700; letter-spacing: 3px; text-shadow: 0 0 40px rgba(150,150,150,.5); text-transform: uppercase; }
+        .highlight { background: linear-gradient(135deg,#bbb,#666); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-sub { font-size: 1.1rem; color: var(--text-muted); margin-top: 12px; letter-spacing: 1px; }
+
+        /* ── SECTION ── */
+        section { padding: 20px 20px; position: relative; }
+        .section-title { font-size: 2.8rem; font-weight: 700; text-align: center; margin-bottom: .8rem; letter-spacing: 2px; text-transform: uppercase; color: #fff; }
+        .section-subtitle { text-align: center; font-size: 1.1rem; color: var(--text-muted); margin-bottom: 4.5rem; }
+        .section-divider { width: 60px; height: 3px; background: linear-gradient(90deg,#999,#444); margin: 0 auto 20px; border-radius: 2px; }
+
+        /* ── SERVICE CARDS ── */
+        .service-detail-card { background: rgba(30,30,30,0.85); border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-border); transition: all .4s; height: 100%; }
+        .service-detail-card:hover { transform: translateY(-12px); box-shadow: 0 25px 60px rgba(150,150,150,.3); border-color: #999; }
+        .service-img-wrapper { position: relative; height: 380px; overflow: hidden; }
+        .service-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; display: block; }
+        .service-detail-card:hover .service-img-wrapper img { transform: scale(1.08); }
+        .service-icon-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, rgba(60,60,60,0.9), rgba(20,20,20,0.9)); display: flex; align-items: center; justify-content: center; }
+        .service-icon-placeholder i { font-size: 80px; color: rgba(150,150,150,0.4); }
+        .service-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg,rgba(80,80,80,.85),rgba(30,30,30,.85)); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .4s; }
+        .service-detail-card:hover .service-overlay { opacity: 1; }
+        .service-overlay i { font-size: 72px; color: #fff; }
+
+        /* ── SERVICE CONTENT ── */
+        .service-content { padding: 32px; }
+        .service-content h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: 14px; color: #fff; letter-spacing: 1px; }
+        .service-content p { color: var(--text-muted); line-height: 1.9; margin-bottom: 22px; font-size: .97rem; }
+        .service-features { list-style: none; padding: 0; margin-bottom: 26px; }
+        .service-features li { padding: 9px 0; color: rgba(255,255,255,.82); display: flex; align-items: flex-start; gap: 12px; font-size: .93rem; border-bottom: 1px solid rgba(150,150,150,.08); }
+        .service-features li:last-child { border-bottom: none; }
+        .service-features li i { color: var(--silver); font-size: 14px; margin-top: 3px; flex-shrink: 0; }
+        .service-btn { display: inline-block; padding: 11px 30px; background: linear-gradient(135deg,#888,#555); color: #fff; text-decoration: none; border-radius: 25px; font-weight: 600; letter-spacing: 1px; font-size: .95rem; transition: all .3s; }
+        .service-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(150,150,150,.45); color: #fff; }
+
+        /* ── BADGE ── */
+        .badge-pill { display: inline-flex; align-items: center; gap: 7px; background: rgba(150,150,150,.15); border: 1px solid rgba(150,150,150,.3); border-radius: 50px; padding: 5px 14px; font-size: 12px; color: var(--silver-bright); margin-bottom: 20px; letter-spacing: 1px; }
+        .badge-pill i { font-size: 11px; }
+
+        /* ── LOADING / ERROR ── */
+        .svc-loading { text-align: center; padding: 80px 20px; color: rgba(255,255,255,.5); }
+        .svc-loading i { font-size: 3rem; display: block; margin-bottom: 16px; color: #888; animation: spin 1s linear infinite; }
+        .svc-error { text-align: center; padding: 60px 20px; }
+        .svc-error i { font-size: 3rem; display: block; margin-bottom: 16px; color: rgba(255,100,100,.7); }
+        @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+        /* ── PRINCIPLE ── */
+        .principle-section { padding: 20px 20px; background: rgba(30,30,30,.35); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+        .principle-card { background: linear-gradient(135deg, rgba(60,60,60,.4), rgba(30,30,30,.6)); border: 1px solid var(--glass-border); border-radius: 20px; padding: 40px; text-align: center; transition: all .3s; }
+        .principle-card:hover { border-color: var(--silver); box-shadow: 0 15px 40px rgba(150,150,150,.2); }
+        .principle-icon { font-size: 42px; color: var(--silver); margin-bottom: 18px; }
+        .principle-card h4 { font-size: 18px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+        .principle-card p { color: var(--text-muted); line-height: 1.8; font-size: .93rem; }
+
+        /* ── SECURITY ── */
+        .security-section { padding: 20px 20px; }
+        .security-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; padding: 28px; margin-bottom: 24px; transition: all .3s; display: flex; gap: 22px; align-items: flex-start; }
+        .security-card:hover { border-color: var(--silver); transform: translateX(6px); box-shadow: 0 8px 30px rgba(150,150,150,.2); }
+        .security-card-icon { font-size: 32px; color: var(--silver); flex-shrink: 0; margin-top: 4px; }
+        .security-card h4 { font-size: 1.15rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+        .security-card p { color: var(--text-muted); font-size: .9rem; line-height: 1.75; margin: 0; }
+
+        /* ── CTA ── */
+        .cta-section { padding: 20px 20px; text-align: center; }
+        .cta-section h2 { font-size: 2.6rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+        .cta-section p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 35px; max-width: 650px; margin-left: auto; margin-right: auto; }
+        .cta-btn { display: inline-block; padding: 15px 45px; background: linear-gradient(135deg,#888,#444); color: #fff; text-decoration: none; border-radius: 30px; font-weight: 700; font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; transition: all .3s; }
+        .cta-btn:hover { transform: translateY(-5px); box-shadow: 0 18px 45px rgba(150,150,150,.4); color: #fff; }
+
+        /* ── FOOTER ── */
+        footer { background: transparent; padding: 20px; position: relative; margin-top: 40px; }
+        .footer-container { max-width: 1400px; margin: 0 auto; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px,1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-section h3 { font-size: 1.15rem; font-weight: 700; color: var(--silver); margin-bottom: 15px; letter-spacing: 1.5px; text-transform: uppercase; }
+        .footer-section p { font-size: 14px; color: rgba(255,255,255,.8); line-height: 1.85; margin-bottom: 12px; }
+        .footer-logo { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .footer-logo img { width: 50px; height: 50px; border-radius: 50%; border: 2px solid rgba(150,150,150,.4); }
+        .footer-logo span { font-size: 20px; font-weight: 700; background: linear-gradient(135deg,#999,#666); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: rgba(255,255,255,.65); text-decoration: none; font-size: 14px; transition: all .3s; display: inline-flex; align-items: center; gap: 8px; }
+        .footer-links a:hover { color: var(--silver); padding-left: 8px; }
+        .footer-links a i { font-size: 10px; }
+        .social-icons { display: flex; gap: 15px; margin-top: 20px; }
+        .social-icon { width: 40px; height: 40px; background: rgba(150,150,150,.15); border: 1px solid var(--glass-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all .3s; }
+        .social-icon:hover { background: rgba(150,150,150,.35); border-color: var(--silver); transform: translateY(-4px); }
+        .social-icon i { color: #fff; font-size: 16px; }
+        .newsletter-form input { width: 100%; background: rgba(150,150,150,.08); border: 1px solid var(--glass-border); color: #fff; padding: 11px 14px; border-radius: 8px; margin-bottom: 10px; font-size: 14px; }
+        .newsletter-form input:focus { outline: none; border-color: var(--silver); background: rgba(150,150,150,.15); }
+        .newsletter-form input::placeholder { color: rgba(255,255,255,.4); }
+        .newsletter-btn { width: 100%; background: linear-gradient(135deg,#888,#555); color: #fff; padding: 11px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all .3s; font-size: .9rem; text-transform: uppercase; letter-spacing: 1.5px; }
+        .newsletter-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(150,150,150,.4); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid var(--glass-border); }
+        .footer-bottom p { color: rgba(255,255,255,.45); font-size: 13px; margin: 10px 0; }
+        .footer-bottom a { color: var(--silver); text-decoration: none; font-weight: 600; transition: all .3s; }
+        .footer-bottom a:hover { color: #fff; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width:768px) {
+            .services-hero h1 { font-size: 2rem; }
+            section { padding: 20px; }
+            .service-img-wrapper { height: 240px; }
+            .top-logo-wrapper, .top-logo-circle { width: 130px; height: 130px; }
+            .security-card { flex-direction: column; }
+            .footer-content { grid-template-columns: repeat(auto-fit,minmax(250px,1fr)) !important; }
+
+        }
+        @media (max-width:576px) {
+            .services-hero h1 { font-size: 22px; }
+            .section-title { font-size: 1.5rem; }
+            .top-logo-wrapper, .top-logo-circle { width: 110px; height: 110px; }
+            .principle-card { padding: 28px 20px; }
+            .cta-btn { padding: 12px 28px; font-size: .9rem;}
+            .cta-section h2 { font-size: 25px;}
+        }
+    }
+    </style>
+</head>
+<body>
+
+<div class="cosmic-background">
+    <div class="milky-way"></div>
+    <div class="stars-layer"></div>
+</div>
+
+<!-- Search Bar -->
+<div class="search-bar-container">
+    <div class="search-wrapper">
+        <input type="text" class="search-box" id="searchInput" placeholder="Search services, products, contact…" autocomplete="off">
+        <i class="fas fa-search search-icon"></i>
+        <div class="search-results" id="searchResults"></div>
+    </div>
+</div>
+
+    <!-- Top Logo Section -->
+    <div class="top-logo-section" id="topLogoSection">
+        <div class="top-logo">
+            <div class="top-logo-wrapper">
+                <div class="top-logo-circle">
+                    <img src="images/logo-new.png" alt="Shivolution Private Limited">
+                </div>
+            </div>
+            <div class="founder-name-section">
+                <div class="founder-label">SUMIT</div>
+            </div>
+        </div>
+    </div>
+
+<!-- Navigation -->
+<nav class="nav-menu" id="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <div class="nav-logo-wrapper">
+                <div class="nav-logo-circle">
+                    <a href="index.html"><img src="images/logo-new.png" alt="Shivolution Logo"></a>
+                </div>
+            </div>
+            <span class="nav-founder-name">SUMIT<sup>™</sup></span>
+        </div>
+        <div class="nav-menu-center">
+            <ul id="navMenu">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="services.html" class="active">SERVICES</a></li>
+                <li><a href="gallery.html">GALLERY</a></li>
+                <li><a href="blogs.html">BLOGS</a></li>
+                <li><a href="products.html">PRODUCTS</a></li>
+                <li><a href="projects.html">PROJECTS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+        <button class="nav-toggle" onclick="toggleNav()"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="services-hero">
+    <div class="container">
+        <div class="badge-pill"><i class="fas fa-bolt"></i> Shivolution Pvt. Ltd.</div>
+        <h1>Complete <span class="highlight">Solar Energy Services</span></h1>
+        <p class="hero-sub">End-to-end solutions — from concept to commissioning</p>
+    </div>
+</section>
+
+<!-- DYNAMIC SERVICES SECTION -->
+<section id="coreServicesSection">
+    <div class="container">
+        <div class="section-divider"></div>
+        <h2 class="section-title">Our Core Services</h2>
+        <p class="section-subtitle">Integrated solar solutions backed by manufacturing, research & technical excellence</p>
+
+        <!-- Services rendered here -->
+        <div id="servicesList">
+            <div class="svc-loading">
+                <i class="fas fa-spinner"></i>
+                <p>Services load ho rahe hain...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRINCIPLES (static) -->
+<section class="principle-section">
+    <div class="container">
+        <div class="section-divider"></div>
+        <h2 class="section-title">Our Principles</h2>
+        <p class="section-subtitle">The values that guide every project we undertake</p>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="principle-card">
+                    <div class="principle-icon"><i class="fas fa-handshake"></i></div>
+                    <h4>Honesty &amp; Integrity</h4>
+                    <p>We uphold the highest standards of honesty and integrity in our field. Every commitment we make is one we keep.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="principle-card">
+                    <div class="principle-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h4>Ethics &amp; Transparency</h4>
+                    <p>We promote ethics and transparency in all our work, maintaining clear communication with every client, partner, and stakeholder.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="principle-card">
+                    <div class="principle-icon"><i class="fas fa-leaf"></i></div>
+                    <h4>Sustainability</h4>
+                    <p>We stay committed to sustainable development and believe in creating a positive impact for society and the environment through every solution we deliver.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="principle-card">
+                    <div class="principle-icon"><i class="fas fa-users"></i></div>
+                    <h4>Respect &amp; Collaboration</h4>
+                    <p>We respect our shareholders, companies, and society — working together as a team and always striving for a positive outcome for all stakeholders.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECURITY (static) -->
+<section class="security-section">
+    <div class="container">
+        <div class="section-divider"></div>
+        <h2 class="section-title">Website Security</h2>
+        <p class="section-subtitle">We protect our platform, your data, and your trust with enterprise-grade security</p>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="security-card">
+                    <div class="security-card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div><h4>Firewall &amp; DDoS Protection</h4><p>Our website is protected by advanced firewall and DDoS mitigation systems. We apply IDS/IPS and cyber security measures to defend against unauthorized access and large-scale attacks.</p></div>
+                </div>
+                <div class="security-card">
+                    <div class="security-card-icon"><i class="fas fa-copyright"></i></div>
+                    <div><h4>Digital Watermarking</h4><p>All images and video content on our website carry embedded digital watermarks — so if someone downloads our content, the brand and ownership information is always traceable.</p></div>
+                </div>
+                <div class="security-card">
+                    <div class="security-card-icon"><i class="fas fa-ban"></i></div>
+                    <div><h4>Content Protection</h4><p>Right-click, copy-paste, screen-recording, and scraping of our content, images, videos, documents, and text are blocked. No unauthorized reproduction is permitted without prior approval.</p></div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="security-card">
+                    <div class="security-card-icon"><i class="fas fa-lock"></i></div>
+                    <div><h4>Server-Side Security &amp; SSL</h4><p>We implement server-hardening best practices and use SSL/TLS certificates to encrypt all data in transit — keeping communication between you and our platform fully secure.</p></div>
+                </div>
+                <div class="security-card">
+                    <div class="security-card-icon"><i class="fas fa-user-shield"></i></div>
+                    <div><h4>Access Control</h4><p>Different sections of our website are protected with role-based access control — ensuring only authorized users can reach sensitive or restricted areas of our platform.</p></div>
+                </div>
+                <div class="security-card">
+                    <div class="security-card-icon"><i class="fas fa-eye-slash"></i></div>
+                    <div><h4>Privacy Policy Compliance</h4><p>All data collected on our website is handled according to our Privacy Policy. We do not share, sell, or misuse your information. Security features are added continuously to further protect your privacy.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Switch to <span class="highlight">Solar?</span></h2>
+        <p>Contact us today for a free consultation and discover how our solar solutions can transform your energy future.</p>
+        <a href="contact.html" class="cta-btn">Get Started Today</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo"><img src="images/logo-new.png" alt="Shivolution"><span>SHIVOLUTION</span></div>
+                <p>Shivolution Private Limited is committed to transforming energy consumption through clean, efficient, and sustainable solar power solutions for a better tomorrow.</p>
+                <div class="social-icons">
+                    <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
+                    <div class="social-icon"><i class="fab fa-twitter"></i></div>
+                    <div class="social-icon"><i class="fab fa-linkedin-in"></i></div>
+                    <div class="social-icon"><i class="fab fa-instagram"></i></div>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href="products.html"><i class="fas fa-chevron-right"></i> Products</a></li>
+                    <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Projects</a></li>
+                    <li><a href="blogs.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Blog Categories</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-solar-panel"></i> Solar Basics</a></li>
+                    <li><a href="#"><i class="fas fa-piggy-bank"></i> Savings & ROI</a></li>
+                    <li><a href="#"><i class="fas fa-microchip"></i> Technology</a></li>
+                    <li><a href="#"><i class="fas fa-seedling"></i> Agriculture</a></li>
+                    <li><a href="#"><i class="fas fa-landmark"></i> Govt Schemes</a></li>
+                    <li><a href="#"><i class="fas fa-lightbulb"></i> Tips & Tricks</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe for weekly solar insights, tips, and energy news!</p>
+                <form class="newsletter-form" onsubmit="handleNL(event)">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Shivolution Private Limited. All Rights Reserved.</p>
+            <p>Developed by: <a href="https://maharishidigitalhub.com" target="_blank">Maharishi Digital Hub</a></p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+// ─── HTML ESCAPE ───────────────────────────────────
+function h(s) {
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+// ─── FALLBACK SERVICES (agar API fail ho) ──────────
+const FALLBACK = [
+    { title:'Solar Project Design & Installation', description:'Expert solar system design and installation for residential, commercial, and industrial applications.', icon:'fa-solar-panel', image:'images/s-1.png', badge:'Installation', btn_text:'Get Quote', btn_link:'contact.html', features:'Residential Solar Systems\nCommercial & Industrial Installations\nCustom System Design & Sizing\nExpert Engineering Support\nQuality Assurance & Compliance\nGrid-tied & Off-grid Solutions' },
+    { title:'Manufacturing', description:"High-quality solar products from our own raw materials — from battery storage to smart solar kits, built to last.", icon:'fa-industry', image:'images/s-2.png', badge:'Manufacturing', btn_text:'View Products', btn_link:'products.html', features:'In-house Raw Material Sourcing\nBattery Storage Systems\nSolar Lighting & Street Lights\nWater Pumping Systems\nSmart Solar Kits\nISO Certified Products' },
+    { title:'Trading', description:'Quality solar equipment buying and selling backed by market analysis — best value, right products every time.', icon:'fa-exchange-alt', image:'images/s-3.png', badge:'Trading', btn_text:'Request Supply', btn_link:'contact.html', features:'Quality Solar Equipment Procurement\nCompetitive Market Pricing\nBulk Supply for Large Projects\nMarket Analysis & Commercial Strategy\nPanels, Inverters & Accessories\nTrusted Vendor Network' },
+    { title:'Operation & Maintenance Services', description:'Comprehensive maintenance, performance monitoring, and 24/7 technical support for peak efficiency.', icon:'fa-tools', image:'', badge:'O&M', btn_text:'Contact Support', btn_link:'contact.html', features:'Regular Preventive Maintenance\nReal-time Performance Monitoring\n24/7 Technical Support\nEmergency Repairs\nSystem Optimization\nAnnual Service Contracts' },
+    { title:'Solar Consultancy & Technical Support', description:'Expert consultation on feasibility, system sizing, energy audits, and ROI analysis.', icon:'fa-clipboard-check', image:'', badge:'Consultancy', btn_text:'Get Consultation', btn_link:'contact.html', features:'Feasibility Studies & Site Assessment\nSystem Sizing & Load Analysis\nROI & Payback Analysis\nEnergy Audit & Savings Report\nTechnical Guidance & Documentation\nProject Planning & Permitting Support' },
+    { title:'Research & Innovation', description:'Exploring new technology innovations and field research to drive better solar outcomes for our clients.', icon:'fa-flask', image:'', badge:'Research', btn_text:'Learn More', btn_link:'contact.html', features:'New Technology Innovation\nField Research & Testing\nEfficiency Optimization Studies\nCollaboration with Industry Partners\nProduct Development Pipeline\nFuture Energy Solutions' },
+];
+
+// ─── BUILD ONE SERVICE ROW ─────────────────────────
+function buildRow(svc, idx) {
+    const isReverse = idx % 2 !== 0;
+    const icon      = h(svc.icon || 'fa-solar-panel');
+    const badge     = h(svc.badge || 'Service');
+    const btnText   = h(svc.btn_text || 'Learn More');
+    const btnLink   = h(svc.btn_link || 'contact.html');
+    const imgSrc    = (svc.image || '').trim();
+
+    // Image / icon fallback
+    let mediaHtml;
+    if (imgSrc) {
+        mediaHtml = `
+            <div class="service-img-wrapper">
+                <img src="${h(imgSrc)}" alt="${h(svc.title)}" loading="lazy"
+                     onerror="this.parentNode.innerHTML='<div class=\\'service-icon-placeholder\\'><i class=\\'fas ${icon}\\'></i></div>'">
+                <div class="service-overlay"><i class="fas ${icon}"></i></div>
+            </div>`;
+    } else {
+        mediaHtml = `
+            <div class="service-img-wrapper">
+                <div class="service-icon-placeholder"><i class="fas ${icon}"></i></div>
+                <div class="service-overlay"><i class="fas ${icon}"></i></div>
+            </div>`;
+    }
+
+    // Features
+    let featHtml = '';
+    if (svc.features && svc.features.trim()) {
+        const lines = svc.features.split('\n').map(f => f.trim()).filter(Boolean);
+        featHtml = `<ul class="service-features">${lines.map(f => `<li><i class="fas fa-check-circle"></i> ${h(f)}</li>`).join('')}</ul>`;
+    }
+
+    const rowCls = isReverse ? 'row align-items-center flex-lg-row-reverse mb-5' : 'row align-items-center mb-5';
+
+    return `
+    <div class="${rowCls}" style="opacity:1;visibility:visible">
+        <div class="col-lg-6 mb-4" style="opacity:1;visibility:visible">
+            <div class="service-detail-card">${mediaHtml}</div>
+        </div>
+        <div class="col-lg-6 mb-4" style="opacity:1;visibility:visible">
+            <div class="service-content">
+                <div class="badge-pill"><i class="fas ${icon}"></i> ${badge}</div>
+                <h3>${h(svc.title)}</h3>
+                <p>${h(svc.description || '')}</p>
+                ${featHtml}
+                <a href="${btnLink}" class="service-btn">${btnText}</a>
+            </div>
+        </div>
+    </div>`;
+}
+
+// ─── RENDER LIST ───────────────────────────────────
+function renderServices(list) {
+    const el = document.getElementById('servicesList');
+    if (!list || list.length === 0) {
+        el.innerHTML = '<div class="svc-error"><i class="fas fa-box-open"></i><p>Koi service nahi mili. Admin panel se add karo.</p></div>';
+        return;
+    }
+    el.innerHTML = list.map((s, i) => buildRow(s, i)).join('');
+}
+
+// ─── LOAD FROM API ─────────────────────────────────
+async function loadServices() {
+    try {
+        const ctrl  = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 6000);
+        const res   = await fetch('api/services.php?t=' + Date.now(), {
+            signal: ctrl.signal,
+            headers: { 'Accept': 'application/json' }
+        });
+        clearTimeout(timer);
+
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        const rawText = await res.text();
+        // Strip any PHP warnings before JSON
+        const jsonStart = rawText.indexOf('[') !== -1
+            ? Math.min(rawText.indexOf('[') !== -1 ? rawText.indexOf('[') : Infinity, rawText.indexOf('{') !== -1 ? rawText.indexOf('{') : Infinity)
+            : rawText.indexOf('{');
+
+        if (jsonStart === -1) throw new Error('API invalid response');
+        const cleanText = rawText.substring(jsonStart);
+
+        let data = JSON.parse(cleanText);
+
+        // Normalise to array
+        if (!Array.isArray(data)) {
+            if (Array.isArray(data.services)) data = data.services;
+            else if (Array.isArray(data.data)) data = data.data;
+            else data = [];
+        }
+
+        // Keep only active
+        data = data.filter(s => s.is_active == 1 || s.is_active === true);
+
+        console.log('✅ Services loaded from DB:', data.length);
+        renderServices(data.length > 0 ? data : FALLBACK);
+
+    } catch(err) {
+        console.warn('Services API unavailable, showing fallback:', err.message);
+        renderServices(FALLBACK);
+    }
+}
+
+// ─── INIT ──────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', loadServices);
+
+// ─── NAV ───────────────────────────────────────────
+const navbar     = document.getElementById('navbar');
+const topLogoSec = document.getElementById('topLogoSection');
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 100) {
+        navbar.classList.add('scrolled');
+        topLogoSec.style.display = 'none';
+    } else {
+        navbar.classList.remove('scrolled');
+        topLogoSec.style.display = 'flex';
+    }
+});
+function toggleNav() { document.getElementById('navMenu').classList.toggle('active'); }
+document.addEventListener('click', e => {
+    const nm = document.getElementById('navMenu');
+    const nt = document.querySelector('.nav-toggle');
+    if (nm && nm.classList.contains('active') && !nm.contains(e.target) && nt && !nt.contains(e.target))
+        nm.classList.remove('active');
+});
+
+// ─── SEARCH ────────────────────────────────────────
+const searchInput   = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+const searchData = [
+    { title:'Solar Installation', desc:'Design & installation services',       icon:'fa-solar-panel',     url:'#' },
+    { title:'Manufacturing',      desc:'Quality solar product manufacturing',  icon:'fa-industry',        url:'#' },
+    { title:'Trading',            desc:'Solar equipment buying & selling',     icon:'fa-exchange-alt',    url:'#' },
+    { title:'O&M Services',       desc:'Operation & maintenance',              icon:'fa-tools',           url:'#' },
+    { title:'Consultancy',        desc:'Expert solar guidance',                icon:'fa-clipboard-check', url:'#' },
+    { title:'Research',           desc:'Innovation & development',             icon:'fa-flask',           url:'#' },
+    { title:'Contact',            desc:'Get in touch',                         icon:'fa-envelope',        url:'contact.html' },
+    { title:'Products',           desc:'View our products',                    icon:'fa-cubes',           url:'products.html' },
+];
+searchInput.addEventListener('input', function() {
+    const q = this.value.toLowerCase().trim();
+    if (!q) { searchResults.classList.remove('active'); return; }
+    const hits = searchData.filter(i => i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+    searchResults.innerHTML = hits.length
+        ? hits.map(i => `<div class="search-result-item" onclick="location.href='${i.url}'">
+            <i class="fas ${i.icon} search-result-icon"></i>
+            <div><div class="search-result-title">${i.title}</div><div class="search-result-desc">${i.desc}</div></div>
+          </div>`).join('')
+        : '<div class="no-results">No results found</div>';
+    searchResults.classList.add('active');
+});
+document.addEventListener('click', e => {
+    if (!searchInput.contains(e.target) && !searchResults.contains(e.target))
+        searchResults.classList.remove('active');
+});
+
+// ─── MISC ──────────────────────────────────────────
+function handleNL(e) { e.preventDefault(); alert('Thank you for subscribing!'); e.target.reset(); }
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && ['c','u','s','p'].includes(e.key.toLowerCase())) e.preventDefault();
+    if (e.key === 'F12') e.preventDefault();
+});
+document.addEventListener('dragstart', e => e.preventDefault());
+</script>
+</body>
+</html>

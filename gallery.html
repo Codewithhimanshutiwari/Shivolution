@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Project Gallery | Shivolution Installations & Work</title>
+    <meta name="description" content="View real solar projects, installations, products, and smart energy solutions delivered by Shivolution across residential and industrial sectors.">
+    <meta name="keywords" content="solar project gallery, solar installation images, solar work portfolio, solar power plant images, solar site work photos, residential solar projects, industrial solar installations, smart city solar">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="images/logo-new.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:ital,wght@0,300;0,400;0,600;0,800;1,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --silver: #999;
+            --silver-dim: #666;
+            --silver-bright: #ccc;
+            --glass: rgba(255,255,255,0.05);
+            --glass-border: rgba(150,150,150,0.25);
+            --text-muted: rgba(255,255,255,0.7);
+            overflow-x: hidden;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Exo 2',sans-serif; overflow-x:hidden; background:#000; color:#fff; }
+
+        /* ── BACKGROUNDS ── */
+        .cosmic-background { position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:-1; background:radial-gradient(ellipse at center,#1e1e1e 0%,#0d0d0d 70%,#000 100%); }
+        .milky-way { position:fixed; top:0; left:0; width:100vw; height:100vh; background-image:url('images/hero.png'); background-size:cover; background-position:center; background-attachment:fixed; opacity:0.55; filter:brightness(0.65); z-index:-1; }
+        .stars-layer { position:fixed; top:0; left:0; width:100vw; height:100vh; background-image:radial-gradient(2px 2px at 20% 30%,white,transparent),radial-gradient(2px 2px at 60% 70%,white,transparent),radial-gradient(1px 1px at 50% 50%,white,transparent),radial-gradient(1px 1px at 80% 10%,white,transparent),radial-gradient(2px 2px at 90% 60%,white,transparent),radial-gradient(1px 1px at 33% 50%,white,transparent),radial-gradient(1px 1px at 66% 30%,white,transparent); background-repeat:repeat; background-size:250px 250px; animation:twinkle 4s ease-in-out infinite; z-index:-1; }
+        @keyframes twinkle { 0%,100%{opacity:.4} 50%{opacity:.9} }
+
+        /* ── SEARCH ── */
+        .search-bar-container { background: transparent; padding: 15px 0;  position: relative; z-index: 100; }
+        .search-wrapper { max-width: 600px; margin: 0 auto; padding: 0 20px; position: relative; }
+        .search-box { width: 100%; background: transparent; border: 2px solid rgba(150,150,150,0.3); border-radius: 50px; padding: 12px 50px 12px 20px; color: #fff; font-size: 15px; transition: all 0.3s; }
+        .search-box:focus { outline: none; border-color: #fff; background: rgba(255,255,255,0.08); box-shadow: 0 0 20px rgba(255,255,255,0.15); }
+        .search-box::placeholder { color: rgba(255,255,255,0.5); }
+        .search-icon { position: absolute; right: 35px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.7); font-size: 18px; pointer-events: none; }
+        .search-results { position: absolute; top: 100%; left: 20px; right: 20px; background: rgba(20,20,20,0.97); color: #fff; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); border-radius: 15px; margin-top: 10px; max-height: 300px; overflow-y: auto; display: none; z-index: 1001; }
+        .search-results.active { display: block; }
+        .search-result-item { padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.07); cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 15px; }
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-item:hover { background: rgba(255,255,255,0.08); padding-left: 25px; }
+        .search-result-icon { color: #fff; font-size: 18px; min-width: 20px; }
+        .search-result-content { flex: 1; }
+        .search-result-title { color: #fff; font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+        .search-result-desc { color: rgba(255,255,255,0.6); font-size: 12px; }
+        .no-results { padding: 20px; text-align: center; color: rgba(255,255,255,0.6); font-size: 14px; }
+
+        /* ── TOP LOGO ── */
+        .top-logo-section { padding: 40px 20px;  display: flex; justify-content: center; align-items: center; min-height: 200px; }
+        .top-logo { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; width: 100%; max-width: 600px; margin: 0 auto; }
+        .top-logo-wrapper { position: relative; width: 180px; height: 180px; flex-shrink: 0; }
+        .top-logo-circle { width: 180px; height: 180px; border-radius: 50%; overflow: hidden; position: relative; z-index: 2; }
+        .top-logo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .founder-name-section { text-align: center; }
+        .founder-label { font-size: 14px; color: #fff; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; font-weight: 700; }
+        .founder-name sup { font-size: 16px; margin-left: 2px; top: -0.8em; }
+
+        /* ── NAV — blogs/about style (white) ── */
+        .nav-menu { background: transparent; padding: 15px 0; position: relative; z-index: 999; transition: all 0.3s ease; }
+        .nav-menu.scrolled { position: fixed; top: 0; left: 0; right: 0; background: transparent; }        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: center; align-items: center; position: relative; }
+        .nav-menu.scrolled .nav-container { justify-content: space-between; }
+        .nav-logo { display: none; align-items: center; gap: 12px; }
+        .nav-menu.scrolled .nav-logo { display: flex; }
+        .nav-logo-wrapper { width: 70px; height: 70px; flex-shrink: 0; }
+        .nav-logo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+        .nav-founder-name { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; color: rgba(255,255,255,0.85); }
+        .nav-founder-name sup { font-size: 10px; }
+        .nav-menu-center { flex: 1; justify-content: center; }
+        .nav-menu.scrolled .nav-menu-center { flex: 0; }
+        .nav-toggle { display: none; background: transparent; border: 2px solid rgba(255,255,255,0.4); color: #fff; font-size: 22px; padding: 4px 13px; border-radius: 5px; cursor: pointer; transition: all 0.3s; }
+        .nav-toggle:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+        .nav-menu ul { list-style: none; display: flex; justify-content: center; gap: 54px; margin: 0; padding: 0; }
+        .nav-menu a { color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; position: relative; }
+        .nav-menu a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #fff, #999); transition: width 0.3s; }
+        .nav-menu a:hover::after, .nav-menu a.active::after { width: 100%; }
+        .nav-menu a:hover { color: #fff; text-shadow: 0 0 15px rgba(255,255,255,0.6); }
+        @media(max-width:992px) {
+            .nav-container { justify-content: center; }
+            .nav-menu { padding: 0 !important; }
+            .nav-menu.scrolled .nav-toggle { display: block; }
+            .nav-menu ul { position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,10,10,0.97); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); flex-direction: column; gap: 0; max-height: 0; overflow: hidden; transition: max-height 0.5s; padding: 0; border-top: 1px solid rgba(255,255,255,0.12); margin-top: 12px; }
+            .nav-menu ul.active { max-height: 500px; padding: 20px 0; }
+            .nav-menu li { padding: 10px 0; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.06); }
+            .gallery-hero h1 { font-size:2.4rem; }
+            .top-logo-wrapper,.top-logo-circle { width:150px; height:150px; }
+            .lightbox-prev { left:-44px; }
+            .lightbox-next { right:-44px; }
+        }
+
+        /* ── HERO ── */
+        .gallery-hero { padding:60px 20px 40px; text-align:center; }
+        .gallery-hero h1 { font-family:'Rajdhani',sans-serif; font-size:3.4rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; text-shadow:0 0 40px rgba(150,150,150,.5); }
+        .highlight { background:linear-gradient(135deg,#bbb,#666); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .hero-sub { font-size:1.05rem; color:var(--text-muted); margin-top:10px; letter-spacing:1px; max-width:700px; margin-left:auto; margin-right:auto; }
+        .badge-pill { display:inline-flex; align-items:center; gap:7px; background:rgba(150,150,150,.15); border:1px solid rgba(150,150,150,.3); border-radius:50px; padding:5px 14px; font-size:12px; color:var(--silver-bright); margin-bottom:20px; letter-spacing:1px; }
+
+        /* ── FILTERS ── */
+        .gallery-section { padding:20px; }
+        .category-filter { display:flex; justify-content:center; gap:12px; margin-bottom:36px; flex-wrap:wrap; }
+        .filter-btn { background:rgba(60,60,60,.4); backdrop-filter:blur(10px); border:1px solid rgba(150,150,150,.3); color:#fff; padding:10px 24px; border-radius:25px; font-weight:600; cursor:pointer; transition:all .3s; text-transform:uppercase; letter-spacing:1px; font-size:13px; font-family:'Exo 2',sans-serif; display:inline-flex; align-items:center; gap:7px; }
+        .filter-btn i { font-size:13px; }
+        .filter-btn:hover,.filter-btn.active { background:linear-gradient(135deg,#999,#666); border-color:#999; transform:translateY(-3px); box-shadow:0 10px 30px rgba(150,150,150,.4); }
+
+        /* ── GALLERY GRID ── */
+        .gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px; }
+
+        /* ── GALLERY ITEM ── */
+        .gallery-item { position:relative; overflow:hidden; border-radius:18px; cursor:pointer; border:1px solid rgba(150,150,150,.25); transition:all .45s; height:320px; background:rgba(30,30,30,.6); }
+        .gallery-item:hover { transform:translateY(-10px) scale(1.02); box-shadow:0 28px 70px rgba(150,150,150,.5); border-color:#999; }
+        .gallery-image { width:100%; height:100%; overflow:hidden; position:relative; }
+        .gallery-image img { width:100%; height:100%; object-fit:cover; transition:transform .5s; display:block; }
+        .gallery-item:hover .gallery-image img { transform:scale(1.1); }
+
+        /* Icon placeholder when no image */
+        .gallery-icon-placeholder { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:linear-gradient(135deg,rgba(70,70,70,.4),rgba(20,20,20,.85)); color:rgba(150,150,150,.5); }
+        .gallery-icon-placeholder i { font-size:70px; }
+        .gallery-icon-placeholder span { font-size:13px; letter-spacing:1px; color:rgba(255,255,255,.3); }
+
+        .gallery-overlay { position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(135deg,rgba(80,80,80,.9),rgba(20,20,20,.9)); display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; transition:opacity .4s; padding:20px; }
+        .gallery-item:hover .gallery-overlay { opacity:1; }
+        .gallery-cat-pill { background:rgba(255,255,255,.18); padding:5px 16px; border-radius:25px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:14px; }
+        .gallery-title { font-family:'Rajdhani',sans-serif; font-size:1.3rem; font-weight:700; text-align:center; margin-bottom:10px; }
+        .gallery-desc { font-size:13px; text-align:center; color:rgba(255,255,255,.85); margin-bottom:18px; line-height:1.6; }
+        .gallery-view-btn { background:rgba(255,255,255,.15); border:2px solid #fff; color:#fff; padding:8px 22px; border-radius:25px; font-weight:700; font-size:13px; cursor:pointer; transition:all .3s; text-transform:uppercase; letter-spacing:1px; font-family:'Exo 2',sans-serif; display:inline-flex; align-items:center; gap:7px; }
+        .gallery-view-btn:hover { background:#fff; color:#222; }
+
+        /* ── SKELETON ── */
+        @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+        .skeleton-item { border-radius:18px; overflow:hidden; height:320px; background:linear-gradient(90deg,rgba(255,255,255,.04) 0%,rgba(255,255,255,.09) 50%,rgba(255,255,255,.04) 100%); background-size:200% 100%; animation:shimmer 1.5s infinite; border:1px solid rgba(255,255,255,.06); }
+
+        /* ── EMPTY STATE ── */
+        .empty-state { text-align:center; padding:60px 20px; color:var(--text-muted); grid-column:1/-1; }
+        .empty-state i { font-size:64px; opacity:.12; display:block; margin-bottom:16px; }
+        .empty-state h3 { font-family:'Rajdhani',sans-serif; font-size:1.6rem; margin-bottom:8px; color:rgba(255,255,255,.4); }
+        .empty-state p { font-size:14px; }
+
+        /* ── LIGHTBOX ── */
+        .lightbox { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.96); z-index:10000; justify-content:center; align-items:center; }
+        .lightbox.active { display:flex; }
+        .lightbox-content { position:relative; max-width:92vw; max-height:90vh; display:flex; align-items:center; justify-content:center; flex-direction:column; }
+        .lightbox-image img { max-width:100%; max-height:78vh; object-fit:contain; border-radius:12px; border:1px solid rgba(150,150,150,.2); }
+        .lightbox-info { text-align:center; margin-top:14px; }
+        .lightbox-info h4 { font-family:'Rajdhani',sans-serif; font-size:1.2rem; color:#fff; margin-bottom:4px; }
+        .lightbox-info span { font-size:12px; color:var(--silver); background:rgba(150,150,150,.15); padding:3px 12px; border-radius:20px; }
+        .lightbox-close { position:absolute; top:-48px; right:0; background:rgba(150,150,150,.2); border:2px solid #888; color:#fff; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:18px; transition:all .3s; }
+        .lightbox-close:hover { background:rgba(150,150,150,.5); transform:rotate(90deg); }
+        .lightbox-nav { position:absolute; background:rgba(150,150,150,.2); border:2px solid #888; color:#fff; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:18px; transition:all .3s; top:50%; transform:translateY(-50%); }
+        .lightbox-nav:hover { background:rgba(150,150,150,.45); }
+        .lightbox-prev { left:-56px; }
+        .lightbox-next { right:-56px; }
+        .lightbox-count { position:absolute; bottom:-36px; left:50%; transform:translateX(-50%); font-size:12px; color:rgba(255,255,255,.45); white-space:nowrap; }
+
+        /* ── FOOTER ── */
+        footer { background:transparent; padding:20px; position:relative; margin-top:40px; }
+        .footer-container { max-width:1400px; margin:0 auto; }
+        .footer-content { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:40px; margin-bottom:40px; }
+        .footer-section h3 { font-size:1.1rem; font-weight:700; color:var(--silver); margin-bottom:15px; letter-spacing:1.5px; text-transform:uppercase; }
+        .footer-section p { font-size:14px; color:rgba(255,255,255,.8); line-height:1.85; margin-bottom:12px; }
+        .footer-logo { display:flex; align-items:center; gap:15px; margin-bottom:20px; }
+        .footer-logo img { width:50px; height:50px; border-radius:50%; border:2px solid rgba(150,150,150,.4); }
+        .footer-logo span { font-size:20px; font-weight:700; background:linear-gradient(135deg,#999,#666); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .footer-links { list-style:none; padding:0; }
+        .footer-links li { margin-bottom:10px; }
+        .footer-links a { color:rgba(255,255,255,.65); text-decoration:none; font-size:14px; transition:all .3s; display:inline-flex; align-items:center; gap:8px; }
+        .footer-links a:hover { color:var(--silver); padding-left:8px; }
+        .footer-links a i { font-size:10px; }
+        .social-icons { display:flex; gap:15px; margin-top:20px; }
+        .social-icon { width:40px; height:40px; background:rgba(150,150,150,.15); border:1px solid var(--glass-border); border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .3s; }
+        .social-icon:hover { background:rgba(150,150,150,.35); border-color:var(--silver); transform:translateY(-4px); }
+        .social-icon i { color:#fff; font-size:16px; }
+        .newsletter-form input { width:100%; background:rgba(150,150,150,.08); border:1px solid var(--glass-border); color:#fff; padding:11px 14px; border-radius:8px; margin-bottom:10px; font-size:14px; font-family:'Exo 2',sans-serif; }
+        .newsletter-form input:focus { outline:none; border-color:var(--silver); }
+        .newsletter-form input::placeholder { color:rgba(255,255,255,.4); }
+        .newsletter-btn { width:100%; background:linear-gradient(135deg,#888,#555); color:#fff; padding:11px; border:none; border-radius:8px; font-weight:700; cursor:pointer; transition:all .3s; letter-spacing:1.5px; font-size:.9rem; text-transform:uppercase; font-family:'Exo 2',sans-serif; }
+        .newsletter-btn:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(150,150,150,.4); }
+        .footer-bottom { text-align:center; padding-top:30px; border-top:1px solid var(--glass-border); }
+        .footer-bottom p { color:rgba(255,255,255,.45); font-size:13px; margin:10px 0; }
+        .footer-bottom a { color:var(--silver); text-decoration:none; font-weight:600; }
+        .footer-bottom a:hover { color:#fff; }
+
+        @media (max-width:768px) {
+            .gallery-hero h1 { font-size:1.9rem; }
+            .gallery-grid { grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+            .gallery-item { height:270px; }
+            .skeleton-item { height:270px; }
+            .top-logo-wrapper,.top-logo-circle { width:130px; height:130px; }
+            .lightbox-prev { left:-10px; }
+            .lightbox-next { right:-10px; }
+            .footer-content { grid-template-columns:repeat(auto-fit,minmax(250px,1fr)) !important; }
+        }
+        @media (max-width:576px) {
+            .gallery-hero h1 { font-size:1.6rem; }
+            .gallery-section { padding:10px; }
+            .gallery-grid { grid-template-columns:1fr 1fr; gap:10px; }
+            .gallery-item { height:220px; }
+            .skeleton-item { height:220px; }
+            .top-logo-wrapper,.top-logo-circle { width:110px; height:110px; }
+            .filter-btn { padding:8px 14px; font-size:11px; }
+            .lightbox-content { max-width:98vw; }
+            .lightbox-prev,.lightbox-next { width:34px; height:34px; font-size:14px; top:auto; bottom:-52px; transform:none; }
+            .lightbox-prev { left:calc(50% - 46px); }
+            .lightbox-next { right:calc(50% - 46px); }
+        }
+        @media (max-width:380px) {
+            .gallery-grid { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="cosmic-background">
+    <div class="milky-way"></div>
+    <div class="stars-layer"></div>
+</div>
+
+<!-- Search Bar -->
+<div class="search-bar-container">
+    <div class="search-wrapper">
+        <input type="text" class="search-box" id="searchInput"
+               placeholder="Search projects, installations, products…" autocomplete="off">
+        <i class="fas fa-magnifying-glass search-icon"></i>
+    </div>
+</div>
+
+    <!-- Top Logo Section -->
+    <div class="top-logo-section" id="topLogoSection">
+        <div class="top-logo">
+            <div class="top-logo-wrapper">
+                <div class="top-logo-circle">
+                    <img src="images/logo-new.png" alt="Shivolution Private Limited">
+                </div>
+            </div>
+            <div class="founder-name-section">
+                <div class="founder-label">SUMIT</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="nav-logo-wrapper">
+                    <div class="nav-logo-circle">
+                        <a href="index.html"><img src="images/logo-new.png" alt="Shivolution Logo"></a>
+                    </div>
+                </div>
+                <span class="nav-founder-name">SUMIT<sup>™</sup></span>
+            </div>
+            <div class="nav-menu-center">
+                <ul id="navMenu">
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="services.html">SERVICES</a></li>
+                    <li><a href="gallery.html" class="active">GALLERY</a></li>
+                    <li><a href="blogs.html">BLOGS</a></li>
+                    <li><a href="products.html">PRODUCTS</a></li>
+                    <li><a href="projects.html">PROJECTS</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+            <button class="nav-toggle" onclick="toggleNav()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+<!-- Hero -->
+<div class="gallery-hero">
+    <div class="container">
+        <div class="badge-pill"><i class="fas fa-bolt"></i> Shivolution Pvt. Ltd.</div>
+        <h1>Solar Projects <span class="highlight">Gallery</span></h1>
+        <p class="hero-sub">Explore our portfolio of completed installations, renewable energy projects and smart solutions across residential, commercial & industrial sectors.</p>
+    </div>
+</div>
+
+<!-- Gallery Section -->
+<section class="gallery-section">
+    <div class="container">
+
+        <!-- Category Filter -->
+        <div class="category-filter" id="categoryFilter">
+            <button class="filter-btn active" data-cat="all" onclick="filterGallery('all',this)">
+                <i class="fas fa-border-all"></i> All Projects
+            </button>
+            <button class="filter-btn" data-cat="residential" onclick="filterGallery('residential',this)">
+                <i class="fas fa-house-chimney-window"></i> Residential
+            </button>
+            <button class="filter-btn" data-cat="industrial" onclick="filterGallery('industrial',this)">
+                <i class="fas fa-industry"></i> Industrial
+            </button>
+            <button class="filter-btn" data-cat="smartcity" onclick="filterGallery('smartcity',this)">
+                <i class="fas fa-city"></i> Smart City
+            </button>
+            <button class="filter-btn" data-cat="village" onclick="filterGallery('village',this)">
+                <i class="fas fa-tractor"></i> Smart Village
+            </button>
+            <button class="filter-btn" data-cat="products" onclick="filterGallery('products',this)">
+                <i class="fas fa-solar-panel"></i> Products
+            </button>
+            <button class="filter-btn" data-cat="installation" onclick="filterGallery('installation',this)">
+                <i class="fas fa-screwdriver-wrench"></i> Installation
+            </button>
+            <button class="filter-btn" data-cat="commercial" onclick="filterGallery('commercial',this)">
+                <i class="fas fa-building"></i> Commercial
+            </button>
+            <button class="filter-btn" data-cat="general" onclick="filterGallery('general',this)">
+                <i class="fas fa-images"></i> General
+            </button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Skeletons while loading -->
+            <div class="skeleton-item"></div>
+            <div class="skeleton-item"></div>
+            <div class="skeleton-item"></div>
+            <div class="skeleton-item"></div>
+            <div class="skeleton-item"></div>
+            <div class="skeleton-item"></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+        <div class="lightbox-close" onclick="closeLightbox()">
+            <i class="fas fa-xmark"></i>
+        </div>
+        <div class="lightbox-nav lightbox-prev" onclick="changeSlide(-1)">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+        <div class="lightbox-image" id="lightboxImage">
+            <img src="" alt="">
+        </div>
+        <div class="lightbox-nav lightbox-next" onclick="changeSlide(1)">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+        <div class="lightbox-info" id="lightboxInfo"></div>
+        <div class="lightbox-count" id="lightboxCount"></div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo"><img src="images/logo-new.png" alt="Shivolution"><span>SHIVOLUTION</span></div>
+                <p>Shivolution Private Limited is committed to transforming energy consumption through clean, efficient, and sustainable solar power solutions for a better tomorrow.</p>
+                <div class="social-icons">
+                    <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
+                    <div class="social-icon"><i class="fab fa-twitter"></i></div>
+                    <div class="social-icon"><i class="fab fa-linkedin-in"></i></div>
+                    <div class="social-icon"><i class="fab fa-instagram"></i></div>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href="products.html"><i class="fas fa-chevron-right"></i> Products</a></li>
+                    <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Projects</a></li>
+                    <li><a href="blogs.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Blog Categories</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-solar-panel"></i> Solar Basics</a></li>
+                    <li><a href="#"><i class="fas fa-piggy-bank"></i> Savings & ROI</a></li>
+                    <li><a href="#"><i class="fas fa-microchip"></i> Technology</a></li>
+                    <li><a href="#"><i class="fas fa-seedling"></i> Agriculture</a></li>
+                    <li><a href="#"><i class="fas fa-landmark"></i> Govt Schemes</a></li>
+                    <li><a href="#"><i class="fas fa-lightbulb"></i> Tips & Tricks</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe for weekly solar insights, tips, and energy news!</p>
+                <form class="newsletter-form" onsubmit="handleNL(event)">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Shivolution Private Limited. All Rights Reserved.</p>
+            <p>Developed by: <a href="https://maharishidigitalhub.com" target="_blank">Maharishi Digital Hub</a></p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ══════════════════════════════════════════════════
+//  CATEGORY → ICON MAP (Font Awesome 6 solid)
+// ══════════════════════════════════════════════════
+const CAT_ICONS = {
+    residential:  'fa-house-chimney-window',
+    industrial:   'fa-industry',
+    smartcity:    'fa-city',
+    village:      'fa-tractor',
+    products:     'fa-solar-panel',
+    installation: 'fa-screwdriver-wrench',
+    commercial:   'fa-building',
+    general:      'fa-images',
+    default:      'fa-photo-film'
+};
+
+// ══════════════════════════════════════════════════
+//  DEFAULT / SEED DATA  — shown if DB is empty / API fails
+//  These are the original 12 gallery entries
+// ══════════════════════════════════════════════════
+const DEFAULT_IMAGES = [
+    { id:'d1', title:'Rooftop Solar System - 5KW',            category:'residential',  filename:'modern-solar-power-home.png',      description:'Complete home solar installation with battery backup in Delhi NCR',      is_active:1, url:'images/modern-solar-power-home.png' },
+    { id:'d2', title:'Manufacturing Unit - 100KW Solar Plant', category:'industrial',   filename:'industrial-solar.png',             description:'Large-scale solar power plant for industrial facility in UP',             is_active:1, url:'images/industrial-solar.png' },
+    { id:'d3', title:'Solar Street Lighting - Smart City',     category:'smartcity',    filename:'solar-smart-city.png',             description:'50+ solar LED street lights with smart controls and monitoring',          is_active:1, url:'images/solar-smart-city.png' },
+    { id:'d4', title:'Solar Water Pump for Agriculture',       category:'village',      filename:'solar-irrigation-system.png',      description:'Solar-powered irrigation system for rural farming community',             is_active:1, url:'images/solar-irrigation-system.png' },
+    { id:'d5', title:'Luxury Villa Solar System - 10KW',      category:'residential',  filename:'sustainable-luxury-villa.png',     description:'Premium solar installation with hybrid inverter and lithium battery',    is_active:1, url:'images/sustainable-luxury-villa.png' },
+    { id:'d6', title:'Warehouse Rooftop - 250KW Solar Array', category:'industrial',   filename:'solar-power-on-top.png',           description:'Complete rooftop solar solution reducing electricity costs by 70%',       is_active:1, url:'images/solar-power-on-top.png' },
+    { id:'d7', title:'Premium Solar Panel Range',             category:'products',     filename:'solar-pannel-pn-concreate.png',    description:'High-efficiency monocrystalline and polycrystalline solar panels',       is_active:1, url:'images/solar-pannel-pn-concreate.png' },
+    { id:'d8', title:'Solar EV Charging Station',             category:'smartcity',    filename:'modern-solar-ev-charging.png',     description:'Green energy charging infrastructure for electric vehicles',              is_active:1, url:'images/modern-solar-ev-charging.png' },
+    { id:'d9', title:'Rural Home Electrification',            category:'village',      filename:'solar-power-village.png',          description:'Off-grid solar home systems for remote village households',               is_active:1, url:'images/solar-power-village.png' },
+    { id:'d10',title:'Solar Inverter Collection',             category:'products',     filename:'solar-inverter-collection.png',    description:'On-grid, off-grid and hybrid solar inverters with MPPT technology',     is_active:1, url:'images/solar-inverter-collection.png' },
+    { id:'d11',title:'Apartment Complex Solar - 30KW',        category:'residential',  filename:'residential-installation-1.png',   description:'Multi-unit residential solar power system with individual metering',     is_active:1, url:'images/residential-installation-1.png' },
+    { id:'d12',title:'Ground-Mounted Solar Farm - 500KW',     category:'industrial',   filename:'industrial-solar-1.png',           description:'Mega solar power plant providing clean energy to industrial park',        is_active:1, url:'images/industrial-solar-1.png' },
+];
+
+// ══════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════
+let allImages      = [];   // full list from API / defaults
+let filteredImages = [];   // currently visible
+let currentIndex   = 0;    // lightbox index in filteredImages
+let activeCategory = 'all';
+
+// ══════════════════════════════════════════════════
+//  HTML ESCAPE
+// ══════════════════════════════════════════════════
+function h(s){ if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+// ══════════════════════════════════════════════════
+//  BUILD ONE CARD
+// ══════════════════════════════════════════════════
+function buildCard(img, visIndex) {
+    const cat  = (img.category || 'general').toLowerCase();
+    const icon = CAT_ICONS[cat] || CAT_ICONS.default;
+    const catLabel = cat.charAt(0).toUpperCase() + cat.slice(1);
+
+    let mediaHtml;
+    if (img.url && img.url.trim()) {
+        mediaHtml = `
+        <div class="gallery-image">
+            <img src="${h(img.url)}" alt="${h(img.title)}" loading="lazy"
+                 onerror="this.parentNode.innerHTML='<div class=\\'gallery-icon-placeholder\\'><i class=\\'fas ${icon}\\'></i><span>${h(catLabel)}</span></div>'">
+        </div>`;
+    } else {
+        mediaHtml = `
+        <div class="gallery-image">
+            <div class="gallery-icon-placeholder">
+                <i class="fas ${icon}"></i>
+                <span>${h(catLabel)}</span>
+            </div>
+        </div>`;
+    }
+
+    return `
+    <div class="gallery-item" data-category="${h(cat)}" data-index="${visIndex}"
+         onclick="openLightbox(${visIndex})" style="animation-delay:${visIndex*0.05}s">
+        ${mediaHtml}
+        <div class="gallery-overlay">
+            <span class="gallery-cat-pill"><i class="fas ${icon}" style="margin-right:5px"></i>${h(catLabel)}</span>
+            <h3 class="gallery-title">${h(img.title || 'Untitled')}</h3>
+            <p class="gallery-desc">${h(img.description || '')}</p>
+            <button class="gallery-view-btn"><i class="fas fa-expand"></i> View Full</button>
+        </div>
+    </div>`;
+}
+
+// ══════════════════════════════════════════════════
+//  RENDER GRID
+// ══════════════════════════════════════════════════
+function renderGrid(images) {
+    const grid = document.getElementById('galleryGrid');
+    if (!images || images.length === 0) {
+        grid.innerHTML = `
+        <div class="empty-state">
+            <i class="fas fa-image-slash"></i>
+            <h3>Koi image nahi mili</h3>
+            <p>Is category mein abhi tak koi image upload nahi ki gayi.</p>
+        </div>`;
+        return;
+    }
+    filteredImages = images;
+    grid.innerHTML = images.map((img, i) => buildCard(img, i)).join('');
+}
+
+// ══════════════════════════════════════════════════
+//  FILTER
+// ══════════════════════════════════════════════════
+function filterGallery(cat, btn) {
+    activeCategory = cat;
+
+    // Update active button
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    const result = cat === 'all'
+        ? allImages
+        : allImages.filter(img => (img.category || 'general').toLowerCase() === cat.toLowerCase());
+
+    renderGrid(result);
+}
+
+// ══════════════════════════════════════════════════
+//  SEARCH
+// ══════════════════════════════════════════════════
+document.getElementById('searchInput').addEventListener('input', function () {
+    const q = this.value.toLowerCase().trim();
+    if (!q) { filterGallery(activeCategory, null); return; }
+    const pool = activeCategory === 'all' ? allImages : allImages.filter(img => (img.category||'').toLowerCase() === activeCategory);
+    const hits = pool.filter(img =>
+        (img.title||'').toLowerCase().includes(q) ||
+        (img.description||'').toLowerCase().includes(q) ||
+        (img.category||'').toLowerCase().includes(q)
+    );
+    renderGrid(hits);
+});
+
+// ══════════════════════════════════════════════════
+//  LIGHTBOX
+// ══════════════════════════════════════════════════
+function openLightbox(idx) {
+    currentIndex = idx;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function changeSlide(dir) {
+    currentIndex = (currentIndex + dir + filteredImages.length) % filteredImages.length;
+    updateLightbox();
+}
+
+function updateLightbox() {
+    const img   = filteredImages[currentIndex];
+    const cat   = (img.category||'general').toLowerCase();
+    const icon  = CAT_ICONS[cat] || CAT_ICONS.default;
+    const catLb = cat.charAt(0).toUpperCase() + cat.slice(1);
+
+    const imgEl = document.getElementById('lightboxImage');
+    if (img.url && img.url.trim()) {
+        imgEl.innerHTML = `<img src="${h(img.url)}" alt="${h(img.title)}"
+            onerror="this.parentNode.innerHTML='<div style=\\'width:300px;height:200px;display:flex;align-items:center;justify-content:center;font-size:60px;color:#666;\\'><i class=\\'fas ${icon}\\'></i></div>'">`;
+    } else {
+        imgEl.innerHTML = `<div style="width:300px;height:200px;display:flex;align-items:center;justify-content:center;font-size:60px;color:#666"><i class="fas ${icon}"></i></div>`;
+    }
+
+    document.getElementById('lightboxInfo').innerHTML = `
+        <h4>${h(img.title||'Untitled')}</h4>
+        <span><i class="fas ${icon}" style="margin-right:5px"></i>${h(catLb)}</span>`;
+
+    document.getElementById('lightboxCount').textContent =
+        `${currentIndex + 1} / ${filteredImages.length}`;
+}
+
+// Keyboard nav
+document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('active')) return;
+    if (e.key === 'Escape')       closeLightbox();
+    if (e.key === 'ArrowLeft')    changeSlide(-1);
+    if (e.key === 'ArrowRight')   changeSlide(1);
+});
+document.getElementById('lightbox').addEventListener('click', e => {
+    if (e.target.id === 'lightbox') closeLightbox();
+});
+
+// ══════════════════════════════════════════════════
+//  LOAD FROM API  →  fallback to defaults
+// ══════════════════════════════════════════════════
+async function loadGallery() {
+    try {
+        const ctrl  = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 6000);
+        const res   = await fetch('api/gallery.php', { signal:ctrl.signal, headers:{'Accept':'application/json'} });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        const data = await res.json();
+        let rows   = [];
+        if (Array.isArray(data))               rows = data;
+        else if (Array.isArray(data.images))   rows = data.images;
+        else if (Array.isArray(data.data))     rows = data.data;
+
+        rows = rows.filter(r => r.is_active==1 || r.is_active==true || r.is_active=='1');
+
+        // If DB has data — use it; else seed defaults (which also shows gallery)
+        allImages = rows.length > 0 ? rows : DEFAULT_IMAGES;
+
+    } catch (err) {
+        console.warn('Gallery API unavailable, using defaults:', err.message);
+        allImages = DEFAULT_IMAGES;
+    }
+
+    // render all on first load
+    filterGallery('all', document.querySelector('.filter-btn[data-cat="all"]'));
+}
+
+document.addEventListener('DOMContentLoaded', loadGallery);
+
+// ══════════════════════════════════════════════════
+//  NAVBAR SCROLL
+// ══════════════════════════════════════════════════
+const navbar     = document.getElementById('navbar');
+const topLogoSec = document.getElementById('topLogoSection');
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 100) {
+        navbar.classList.add('scrolled');
+        topLogoSec.style.display = 'none';
+    } else {
+        navbar.classList.remove('scrolled');
+        topLogoSec.style.display = 'flex';
+    }
+});
+
+// ══════════════════════════════════════════════════
+//  MOBILE NAV
+// ══════════════════════════════════════════════════
+function toggleNav() { document.getElementById('navMenu').classList.toggle('active'); }
+document.addEventListener('click', e => {
+    const nm = document.getElementById('navMenu');
+    const nt = document.querySelector('.nav-toggle');
+    if (nm.classList.contains('active') && !nm.contains(e.target) && !nt.contains(e.target))
+        nm.classList.remove('active');
+});
+
+// ══════════════════════════════════════════════════
+//  NEWSLETTER
+// ══════════════════════════════════════════════════
+function handleNewsletter(e) {
+    e.preventDefault();
+    alert('Thank you for subscribing!');
+    e.target.reset();
+}
+
+// ══════════════════════════════════════════════════
+//  CONTENT PROTECTION
+// ══════════════════════════════════════════════════
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+    if ((e.ctrlKey||e.metaKey) && ['c','u','s','p'].includes(e.key.toLowerCase())) e.preventDefault();
+    if (e.key === 'F12') e.preventDefault();
+});
+document.addEventListener('dragstart', e => e.preventDefault());
+</script>
+</body>
+</html>

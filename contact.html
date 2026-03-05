@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Contact Shivolution | Solar Power Company India</title>
+    <meta name="description" content="Contact Shivolution Private Limited for solar products, projects, installation, and renewable energy consultation across India.">
+    <meta name="keywords" content="contact solar company, solar company contact India, solar solutions contact, renewable energy consultation, solar power support">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="images/logo-new.png" type="image/png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden !important;
+            background: #000;
+            color: #fff;
+        }
+
+        .cosmic-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(ellipse at center, #2a2a2a 0%, #1a1a1a 70%, #000 100%);
+            overflow: hidden;
+        }
+
+        .milky-way {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('images/hero.png');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            opacity: 0.6;
+            filter: brightness(0.7);
+            z-index: -1;
+        }
+
+        .stars-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(2px 2px at 60% 70%, white, transparent),
+                radial-gradient(1px 1px at 50% 50%, white, transparent),
+                radial-gradient(1px 1px at 80% 10%, white, transparent),
+                radial-gradient(2px 2px at 90% 60%, white, transparent),
+                radial-gradient(1px 1px at 33% 50%, white, transparent),
+                radial-gradient(1px 1px at 66% 30%, white, transparent);
+            background-repeat: repeat;
+            background-size: 250px 250px;
+            animation: twinkle 4s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+/* ===============================================
+   COMPLETE NAVIGATION STYLES - CONSISTENT ACROSS ALL PAGES
+   Desktop, Tablet, and Mobile Views
+   =============================================== */
+
+/* Search Bar Container */
+.search-bar-container {
+    background: transparent;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(150, 150, 150, 0.2);
+    position: relative;
+    z-index: 100;
+}
+
+.search-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+.search-box {
+    width: 100%;
+    background: transparent;
+    border: 2px solid rgba(150, 150, 150, 0.3);
+    border-radius: 50px;
+    padding: 12px 50px 12px 20px;
+    color: #fff;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+
+.search-box:focus {
+    outline: none;
+    border-color: #999;
+    background: rgba(150, 150, 150, 0.2);
+    box-shadow: 0 0 20px rgba(150, 150, 150, 0.4);
+}
+
+.search-box::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.search-icon {
+    position: absolute;
+    right: 35px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 18px;
+    pointer-events: none;
+}
+
+/* Search Results Dropdown */
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 20px;
+    right: 20px;
+    background: rgba(40, 40, 40, 0.95);
+    color: #fff;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(150, 150, 150, 0.3);
+    border-radius: 15px;
+    margin-top: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    z-index: 1001;
+}
+
+.search-results.active {
+    display: block;
+}
+
+.search-result-item {
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item:hover {
+    background: rgba(150, 150, 150, 0.2);
+    padding-left: 25px;
+}
+
+.search-result-icon {
+    color: #999;
+    font-size: 18px;
+    min-width: 20px;
+}
+
+.search-result-content {
+    flex: 1;
+}
+
+.search-result-title {
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+.search-result-desc {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+}
+
+.no-results {
+    padding: 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+}
+
+/* Top Logo Section */
+.top-logo-section {
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+.top-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.top-logo-wrapper {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    flex-shrink: 0;
+}
+
+.top-logo-circle {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+}
+
+.top-logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.founder-name-section {
+    text-align: center;
+}
+
+.founder-label {
+    font-size: 14px;
+    color: #fff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.founder-name sup {
+    font-size: 16px;
+    margin-left: 2px;
+    top: -0.8em;
+}
+
+.top-logo-text {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #999, #666);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+}
+
+        /* ── NAV — blogs/about style (white) ── */
+        .nav-menu { background: transparent; padding: 15px 0; position: relative; z-index: 999; transition: all 0.3s ease; }
+        .nav-menu.scrolled { position: fixed; top: 0; left: 0; right: 0; background: transparent; }        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: center; align-items: center; position: relative; }
+        .nav-menu.scrolled .nav-container { justify-content: space-between; }
+        .nav-logo { display: none; align-items: center; gap: 12px; }
+        .nav-menu.scrolled .nav-logo { display: flex; }
+        .nav-logo-wrapper { width: 70px; height: 70px; flex-shrink: 0; }
+        .nav-logo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+        .nav-founder-name { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; color: rgba(255,255,255,0.85); }
+        .nav-founder-name sup { font-size: 10px; }
+        .nav-menu-center { flex: 1; justify-content: center; }
+        .nav-menu.scrolled .nav-menu-center { flex: 0; }
+        .nav-toggle { display: none; background: transparent; border: 2px solid rgba(255,255,255,0.4); color: #fff; font-size: 22px; padding: 4px 13px; border-radius: 5px; cursor: pointer; transition: all 0.3s; }
+        .nav-toggle:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+        .nav-menu ul { list-style: none; display: flex; justify-content: center; gap: 45px; margin: 0; padding: 0; }
+        .nav-menu a { color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; position: relative; }
+        .nav-menu a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #fff, #999); transition: width 0.3s; }
+        .nav-menu a:hover::after, .nav-menu a.active::after { width: 100%; }
+        .nav-menu a:hover { color: #fff; text-shadow: 0 0 15px rgba(255,255,255,0.6); }
+        @media(max-width:992px) {
+            .nav-container { justify-content: center; }
+            .nav-menu { padding: 0 !important; }
+            .nav-menu.scrolled .nav-toggle { display: block; }
+            .nav-menu ul { position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,10,10,0.97); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); flex-direction: column; gap: 0; max-height: 0; overflow: hidden; transition: max-height 0.5s; padding: 0; border-top: 1px solid rgba(255,255,255,0.12); margin-top: 12px; }
+            .nav-menu ul.active { max-height: 500px; padding: 20px 0; }
+            .nav-menu li { padding: 10px 0; text-align: center; }
+        }
+
+/* Responsive Navigation */
+@media (max-width: 992px) {
+
+    .top-logo-section {
+        padding: 30px 15px;
+        min-height: 180px;
+    }
+
+    .top-logo {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .top-logo-wrapper {
+        width: 150px;
+        height: 150px;
+    }
+
+    .top-logo-circle {
+        width: 150px;
+        height: 150px;
+    }
+
+    .founder-name {
+        font-size: 28px;
+        letter-spacing: 2.5px;
+    }
+
+    .founder-name sup {
+        font-size: 14px;
+    }
+
+    .top-logo-text {
+        font-size: 36px;
+        letter-spacing: 3px;
+    }
+}
+
+@media (max-width: 768px) {
+    .search-wrapper {
+        max-width: 100%;
+    }
+
+    .search-box {
+        font-size: 14px;
+        padding: 10px 45px 10px 15px;
+    }
+
+    .search-icon {
+        right: 30px;
+        font-size: 16px;
+    }
+
+    .top-logo-section {
+        padding: 20px 10px;
+        min-height: 160px;
+    }
+
+    .top-logo-wrapper {
+        width: 130px;
+        height: 130px;
+    }
+
+    .top-logo-circle {
+        width: 130px;
+        height: 130px;
+    }
+
+    .founder-name {
+        font-size: 24px;
+        letter-spacing: 2px;
+    }
+
+    .founder-name sup {
+        font-size: 12px;
+    }
+
+    .top-logo-text {
+        font-size: 28px;
+        letter-spacing: 2px;
+    }
+
+    .nav-menu a {
+        font-size: 14px;
+    }
+
+    .nav-founder-name {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .nav-founder-name sup {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 576px) {
+    .top-logo-section {
+        padding: 20px 10px;
+        min-height: 140px;
+    }
+
+    .top-logo-wrapper {
+        width: 110px;
+        height: 110px;
+    }
+
+    .top-logo-circle {
+        width: 110px;
+        height: 110px;
+        border: 3px solid rgba(150, 150, 150, 0.5);
+    }
+
+    .founder-name {
+        font-size: 20px;
+        letter-spacing: 1.5px;
+    }
+
+    .founder-name sup {
+        font-size: 10px;
+    }
+
+    .founder-label {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .top-logo-text {
+        font-size: 24px;
+        letter-spacing: 2px;
+    }
+
+    .nav-menu a {
+        font-size: 14px;
+    }
+
+    .nav-founder-name {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .nav-founder-name sup {
+        font-size: 8px;
+    }
+    
+}
+
+        .contact-hero {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .contact-hero h1 {
+            font-size: 35px;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(150, 150, 150, 0.5);
+        }
+
+        .contact-hero p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(150, 150, 150, 0.5);
+        }
+
+        .contact-info-section {
+            padding: 80px 20px;
+        }
+
+        .contact-card {
+            background: rgba(60, 60, 60, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px 30px;
+            border: 1px solid rgba(150, 150, 150, 0.3);
+            transition: all 0.4s;
+            text-align: center;
+            height: 100%;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(150, 150, 150, 0.5);
+            border-color: #999;
+        }
+
+        .contact-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #999, #666);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+            color: #fff;
+            transition: all 0.4s;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1) rotate(360deg);
+        }
+
+        .contact-card h4 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .contact-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .contact-card a {
+            color: #999;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(150, 150, 150, 0.8);
+        }
+
+        .contact-form-section {
+            padding: 80px 20px;
+        }
+
+        .form-container {
+            background: rgba(60, 60, 60, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 4rem;
+            border-radius: 20px;
+            border: 1px solid rgba(150, 150, 150, 0.3);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .form-control {
+            background: rgba(150, 150, 150, 0.1);
+            border: 2px solid rgba(150, 150, 150, 0.3);
+            padding: 1rem;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #999;
+            background: rgba(150, 150, 150, 0.2);
+            box-shadow: 0 0 20px rgba(150, 150, 150, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #999, #666);
+            color: #fff;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(150, 150, 150, 0.5);
+        }
+
+        .office-hours {
+            background: rgba(60, 60, 60, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(150, 150, 150, 0.3);
+        }
+
+        .office-hours h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .office-hours h3 i {
+            color: #999;
+        }
+
+        .hours-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .hours-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(150, 150, 150, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .hours-list li:hover {
+            padding-left: 10px;
+            background: rgba(150, 150, 150, 0.1);
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .day {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .time {
+            color: #999;
+            font-weight: 600;
+        }
+
+        .map-section {
+            padding: 20px 20px;
+        }
+
+        .map-container {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(150, 150, 150, 0.3);
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(40, 40, 40, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(150, 150, 150, 0.3);
+            z-index: 10;
+            max-width: 450px;
+        }
+
+        .map-overlay h4 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .map-overlay h4 i {
+            color: #999;
+            font-size: 1.6rem;
+        }
+
+        .map-overlay p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .features-section {
+            padding: 20px 20px;
+        }
+
+        .feature-card {
+            background: rgba(60, 60, 60, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(150, 150, 150, 0.3);
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(150, 150, 150, 0.4);
+            border-color: #999;
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: #999;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h4 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0;
+        }
+
+        .cta-section {
+            padding: 20px 20px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(150, 150, 150, 0.5);
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, #999, #666);
+            color: #fff;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s;
+            margin: 0 10px;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(150, 150, 150, 0.6);
+            color: #fff;
+        }
+
+        .cta-btn-outline {
+            background: transparent;
+            border: 2px solid #999;
+        }
+
+        .cta-btn-outline:hover {
+            background: rgba(150, 150, 150, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: transparent;
+            padding: 20px;
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #999;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(150, 150, 150, 0.5);
+        }
+
+        .footer-section p {
+            font-size: 14px;
+            color: #fff;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid rgba(150, 150, 150, 0.5);
+        }
+
+        .footer-logo span {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #999, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: #999;
+            padding-left: 10px;
+        }
+
+        .footer-links a i {
+            font-size: 10px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(150, 150, 150, 0.2);
+            border: 1px solid rgba(150, 150, 150, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: rgba(150, 150, 150, 0.4);
+            border-color: #999;
+            transform: translateY(-5px);
+        }
+
+        .social-icon i {
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            background: rgba(150, 150, 150, 0.1);
+            border: 1px solid rgba(150, 150, 150, 0.3);
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: #999;
+            background: rgba(150, 150, 150, 0.2);
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .newsletter-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #999, #666);
+            color: #fff;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(150, 150, 150, 0.5);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(150, 150, 150, 0.2);
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            margin: 10px 0;
+        }
+
+        .footer-bottom a {
+            color: #999;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .footer-bottom a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(150, 150, 150, 0.8);
+        }
+
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+            }
+            
+        }
+
+        @media (max-width: 992px) {
+
+            .contact-hero h1 { font-size: 2.5rem; }
+            .form-container { padding: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero h1 { font-size: 2rem; }
+            .contact-hero p { font-size: 1rem; }
+            .section-title { font-size: 22px; }
+            .map-overlay { left: 15px; top: 15px; max-width: calc(100% - 30px); }
+            .office-hours { padding: 2rem; }
+            .footer-content { grid-template-columns: repeat(auto-fit,minmax(250px,1fr)) !important; }
+            .submit-btn { padding: 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .contact-hero h1 { font-size: 1.6rem; }
+            .contact-card p { font-size: 14px !important; }
+
+            .section-title { font-size: 19px; }
+            .form-container { padding: 1.5rem; }
+            .map-container { height: 400px; }
+            .cta-btn { display: block; margin: 10px auto; }
+            .hours-list li { font-size: 14px;}
+            .office-hours h3 { font-size: 20px;}
+            .office-hours p {font-size: 14px !important;}
+            .map-overlay h4 { font-size: 20px;}
+            .map-overlay p   {font-size: 10px !important;}
+            .cta-section h2 {font-size : 22px !important;}
+            .contact-card p { font-size: 12px !important;}
+            
+        }
+    </style>
+</head>
+<body>
+    <!-- Cosmic Background -->
+    <div class="cosmic-background">
+        <div class="milky-way"></div>
+        <div class="stars-layer"></div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar-container">
+        <div class="search-wrapper">
+            <input 
+                type="text" 
+                class="search-box" 
+                id="searchInput"
+                placeholder="Search for solar products, services, contact info..."
+                autocomplete="off"
+            >
+            <i class="fas fa-search search-icon"></i>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Top Logo Section -->
+    <div class="top-logo-section" id="topLogoSection">
+        <div class="top-logo">
+            <div class="top-logo-wrapper">
+                <div class="top-logo-circle">
+                    <img src="images/logo-new.png" alt="Shivolution Private Limited">
+                </div>
+            </div>
+            <div class="founder-name-section">
+                <div class="founder-label">SUMIT</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="nav-logo-wrapper">
+                    <div class="nav-logo-circle">
+                        <a href="index.html"><img src="images/logo-new.png" alt="Shivolution Logo"></a>
+                    </div>
+                </div>
+                <span class="nav-founder-name">SUMIT<sup>™</sup></span>
+            </div>
+            <div class="nav-menu-center">
+                <ul id="navMenu">
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="services.html">SERVICES</a></li>
+                    <li><a href="gallery.html">GALLERY</a></li>
+                    <li><a href="blogs.html">BLOGS</a></li>
+                    <li><a href="products.html">PRODUCTS</a></li>
+                    <li><a href="projects.html">PROJECTS</a></li>
+                    <li><a href="contact.html" class="active">CONTACT</a></li>
+                </ul>
+            </div>
+            <button class="nav-toggle" onclick="toggleNav()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1>Contact Shivolution Private Limited</h1>
+            <p>Get in touch for solar products, projects, or renewable energy consultation</p>
+        </div>
+    </section>
+
+    <!-- Contact Info Cards -->
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Our Office Location</h4>
+                        <p>
+                            Baghpat District<br>
+                            Uttar Pradesh<br>
+                            India
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h4>Call Us</h4>
+                        <p>
+                            <a href="tel:+919286100737">+91-9286100737</a><br>
+                            Mon-Sat: 9:00 AM - 6:00 PM<br>
+                            24/7 Emergency Support
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email Us</h4>
+                        <p>
+                            <a href="mailto:shivolutionprivatelimited@gmail.com">shivolutionprivatelimited@gmail.com</a><br>
+                            Quick Response Guaranteed<br>
+                            Professional Support
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="form-container">
+                        <h2 class="section-title">Request a Quote</h2>
+                        <p class="section-subtitle">Get in touch with us for solar consultation and project inquiries</p>
+                        <form onsubmit="handleSubmit(event)">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label"><i class="fas fa-user"></i> Full Name</label>
+                                    <input type="text" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+                                    <input type="email" class="form-control" placeholder="your@email.com" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label"><i class="fas fa-phone"></i> Phone Number</label>
+                                    <input type="tel" class="form-control" placeholder="+91-XXXXXXXXXX" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label"><i class="fas fa-briefcase"></i> Inquiry Type</label>
+                                    <select class="form-control" required>
+                                        <option value="">Select Inquiry Type</option>
+                                        <option value="solar">Solar Products</option>
+                                        <option value="installation">Solar Installation</option>
+                                        <option value="consultation">Technical Consultation</option>
+                                        <option value="maintenance">Maintenance Services</option>
+                                        <option value="other">Other Services</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label"><i class="fas fa-comment-dots"></i> Your Message</label>
+                                    <textarea class="form-control" rows="6" placeholder="Tell us about your solar project requirements..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="submit-btn">
+                                        <i class="fas fa-paper-plane"></i> Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="office-hours">
+                        <h3><i class="fas fa-clock"></i> Business Hours</h3>
+                        <ul class="hours-list">
+                            <li>
+                                <span class="day">Monday</span>
+                                <span class="time">9:00 AM - 6:00 PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Tuesday</span>
+                                <span class="time">9:00 AM - 6:00 PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Wednesday</span>
+                                <span class="time">9:00 AM - 6:00 PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Thursday</span>
+                                <span class="time">9:00 AM - 6:00 PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Friday</span>
+                                <span class="time">9:00 AM - 6:00 PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Saturday</span>
+                                <span class="time">10:00 AM - 4:00 PM</span>
+                            </li>
+                            <li>
+                                <span class="day">Sunday</span>
+                                <span class="time" style="color: #e74c3c;">Closed</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="office-hours mt-4">
+                        <h3><i class="fas fa-info-circle"></i> Why Choose Us</h3>
+                        <p style="line-height: 2; font-size: 1.05rem;">
+                            <i class="fas fa-check-circle" style="color: #999; margin-right: 10px;"></i> Free solar consultation<br>
+                            <i class="fas fa-check-circle" style="color: #999; margin-right: 10px;"></i> Same-day response guaranteed<br>
+                            <i class="fas fa-check-circle" style="color: #999; margin-right: 10px;"></i> Expert technical team<br>
+                            <i class="fas fa-check-circle" style="color: #999; margin-right: 10px;"></i> Customized solar solutions
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">Find Us On Map</h2>
+            <p class="section-subtitle">Visit our office for solar consultations and project discussions</p>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.83923192784!2d77.06889754725782!3d28.52758200617607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b347eb62d%3A0x52c2b7494e204dce!2sNew%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1734567890123!5m2!1sen!2sin" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <div class="map-overlay">
+                    <h4><i class="fas fa-map-marker-alt"></i> Our Location</h4>
+                    <p>
+                        <strong>Shivolution Private Limited</strong><br>
+                        Baghpat District<br>
+                        Uttar Pradesh, India<br><br>
+                        <strong>Phone:</strong> +91-9286100737<br>
+                        <strong>Email:</strong> shivolutionprivatelimited@gmail.com
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <i class="fas fa-headset"></i>
+                        <h4>24/7 Support</h4>
+                        <p>Round-the-clock customer assistance</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Certified Team</h4>
+                        <p>Expert solar professionals</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <i class="fas fa-tools"></i>
+                        <h4>Quick Service</h4>
+                        <p>Fast installation and support</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card">
+                        <i class="fas fa-award"></i>
+                        <h4>Best Quality</h4>
+                        <p>Premium solar products</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready for Solar Energy?</h2>
+            <p>Join us in building a sustainable future with clean, renewable solar power</p>
+            <a href="index.html" class="cta-btn">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="cta-btn cta-btn-outline">
+                <i class="fas fa-arrow-up"></i> Back to Top
+            </a>
+        </div>
+    </section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo"><img src="images/logo-new.png" alt="Shivolution"><span>SHIVOLUTION</span></div>
+                <p>Shivolution Private Limited is committed to transforming energy consumption through clean, efficient, and sustainable solar power solutions for a better tomorrow.</p>
+                <div class="social-icons">
+                    <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
+                    <div class="social-icon"><i class="fab fa-twitter"></i></div>
+                    <div class="social-icon"><i class="fab fa-linkedin-in"></i></div>
+                    <div class="social-icon"><i class="fab fa-instagram"></i></div>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href="products.html"><i class="fas fa-chevron-right"></i> Products</a></li>
+                    <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Projects</a></li>
+                    <li><a href="blogs.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Blog Categories</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-solar-panel"></i> Solar Basics</a></li>
+                    <li><a href="#"><i class="fas fa-piggy-bank"></i> Savings & ROI</a></li>
+                    <li><a href="#"><i class="fas fa-microchip"></i> Technology</a></li>
+                    <li><a href="#"><i class="fas fa-seedling"></i> Agriculture</a></li>
+                    <li><a href="#"><i class="fas fa-landmark"></i> Govt Schemes</a></li>
+                    <li><a href="#"><i class="fas fa-lightbulb"></i> Tips & Tricks</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe for weekly solar insights, tips, and energy news!</p>
+                <form class="newsletter-form" onsubmit="handleNL(event)">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Shivolution Private Limited. All Rights Reserved.</p>
+            <p>Developed by: <a href="https://maharishidigitalhub.com" target="_blank">Maharishi Digital Hub</a></p>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const topLogoSection = document.getElementById('topLogoSection');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('scrolled');
+                if (topLogoSection) {
+                    topLogoSection.style.display = 'none';
+                }
+            } else {
+                navbar.classList.remove('scrolled');
+                if (topLogoSection) {
+                    topLogoSection.style.display = 'flex';
+                }
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+
+        const searchData = [
+            { title: 'Phone Number', desc: '+91-9286100737', icon: 'fa-phone', url: '#' },
+            { title: 'Email', desc: 'shivolutionprivatelimited@gmail.com', icon: 'fa-envelope', url: '#' },
+            { title: 'Address', desc: 'Baghpat, Uttar Pradesh', icon: 'fa-map-marker-alt', url: '#' },
+            { title: 'Solar Products', desc: 'View our products', icon: 'fa-solar-panel', url: 'products.html' },
+            { title: 'Services', desc: 'Our solar services', icon: 'fa-concierge-bell', url: 'services.html' },
+            { title: 'Home', desc: 'Back to homepage', icon: 'fa-home', url: 'index.html' },
+        ];
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            
+            if (query === '') {
+                searchResults.classList.remove('active');
+                return;
+            }
+
+            const filtered = searchData.filter(item => 
+                item.title.toLowerCase().includes(query) || 
+                item.desc.toLowerCase().includes(query)
+            );
+
+            if (filtered.length > 0) {
+                searchResults.innerHTML = filtered.map(item => `
+                    <div class="search-result-item" onclick="window.location.href='${item.url}'">
+                        <i class="fas ${item.icon} search-result-icon"></i>
+                        <div class="search-result-content">
+                            <div class="search-result-title">${item.title}</div>
+                            <div class="search-result-desc">${item.desc}</div>
+                        </div>
+                    </div>
+                `).join('');
+                searchResults.classList.add('active');
+            } else {
+                searchResults.innerHTML = '<div class="no-results">No results found</div>';
+                searchResults.classList.add('active');
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        // Toggle navigation for mobile
+        function toggleNav() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Handle form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('.submit-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> Message Sent!';
+            btn.style.background = 'linear-gradient(135deg, #00b894, #00cec9)';
+            
+            setTimeout(() => {
+                alert('Thank you for contacting Shivolution! We will get back to you within 24 hours.');
+                e.target.reset();
+                btn.innerHTML = originalText;
+                btn.style.background = 'linear-gradient(135deg, #999, #666)';
+            }, 2000);
+        }
+
+        // Handle newsletter form
+        function handleNewsletter(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing! You will receive updates on our latest solar solutions.');
+            e.target.reset();
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                
+                document.querySelectorAll('.nav-menu a').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+
+                const navMenu = document.getElementById('navMenu');
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const navMenu = document.getElementById('navMenu');
+            const navToggle = document.querySelector('.nav-toggle');
+            
+            if (navMenu.classList.contains('active') && 
+                !navMenu.contains(e.target) && 
+                !navToggle.contains(e.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+
+                // ── Content protection ──
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && ['c','u','s','p'].includes(e.key.toLowerCase())) e.preventDefault();
+            if (e.key === 'F12') e.preventDefault();
+        });
+        document.addEventListener('dragstart', e => e.preventDefault());
+        document.querySelectorAll('img,video').forEach(el => el.setAttribute('draggable','false'));
+    </script>
+</body>
+</html>

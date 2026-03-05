@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Shivolution Solar Energy Solutions</title>
+    <meta name="description" content="Explore our solar projects across Smart City, Agriculture, Industrial, Marine, Education, Healthcare and more sectors across India.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="shortcut icon" href="images/logo-new.png" type="image/png">
+    <style>
+        :root{scroll-behavior:smooth}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;overflow-x:hidden;background:#000;color:#fff}
+        .cosmic-background{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;background:radial-gradient(ellipse at center,#2a2a2a 0%,#1a1a1a 70%,#000 100%);overflow:hidden}
+        .milky-way{position:fixed;top:0;left:0;width:100vw;height:100vh;background-image:url('images/hero.png');background-size:cover;background-position:center center;background-repeat:no-repeat;background-attachment:fixed;opacity:0.6;filter:brightness(0.7);z-index:-1}
+        .stars-layer{position:fixed;top:0;left:0;width:100vw;height:100vh;background-image:radial-gradient(2px 2px at 20% 30%,white,transparent),radial-gradient(2px 2px at 60% 70%,white,transparent),radial-gradient(1px 1px at 50% 50%,white,transparent),radial-gradient(1px 1px at 80% 10%,white,transparent),radial-gradient(2px 2px at 90% 60%,white,transparent),radial-gradient(1px 1px at 33% 50%,white,transparent),radial-gradient(1px 1px at 66% 30%,white,transparent);background-repeat:repeat;background-size:250px 250px;animation:twinkle 4s ease-in-out infinite;z-index:-1}
+        @keyframes twinkle{0%,100%{opacity:.5}50%{opacity:1}}
+        .search-bar-container{background:transparent;padding:15px 0;border-bottom:1px solid rgba(150,150,150,.2);position:relative;z-index:100}
+        .search-wrapper{max-width:600px;margin:0 auto;padding:0 20px;position:relative}
+        .search-box{width:100%;background:transparent;border:2px solid rgba(150,150,150,.3);border-radius:50px;padding:12px 50px 12px 20px;color:#fff;font-size:15px;transition:all .3s}
+        .search-box:focus{outline:none;border-color:#999;background:rgba(150,150,150,.2);box-shadow:0 0 20px rgba(150,150,150,.4)}
+        .search-box::placeholder{color:rgba(255,255,255,.5)}
+        .search-results{position:absolute;top:100%;left:20px;right:20px;background:rgba(40,40,40,.95);color:#fff;backdrop-filter:blur(20px);border:1px solid rgba(150,150,150,.3);border-radius:15px;margin-top:10px;max-height:300px;overflow-y:auto;display:none;z-index:1001}
+        .search-results.active{display:block}
+        .search-result-item{padding:15px 20px;border-bottom:1px solid rgba(150,150,150,.1);cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:15px}
+        .search-result-item:last-child{border-bottom:none}
+        .search-result-item:hover{background:rgba(150,150,150,.2);padding-left:25px}
+        .search-result-icon{color:#999;font-size:18px;min-width:20px}
+        .search-result-title{color:#fff;font-weight:600;font-size:14px;margin-bottom:3px}
+        .search-result-desc{color:rgba(255,255,255,.6);font-size:12px}
+        .no-results{padding:20px;text-align:center;color:rgba(255,255,255,.6);font-size:14px}
+        .top-logo-section{padding:40px 20px;display:flex;justify-content:center;align-items:center;min-height:200px}
+        .top-logo{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:100%;max-width:600px;margin:0 auto}
+        .top-logo-wrapper{position:relative;width:180px;height:180px;flex-shrink:0}
+        .top-logo-circle{width:180px;height:180px;border-radius:50%;overflow:hidden;position:relative;z-index:2}
+        .top-logo-circle img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+        .founder-label{font-size:14px;color:#fff;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;font-weight:700;text-align:center}
+        .nav-menu{background:transparent;padding:15px 0;position:relative;z-index:999;transition:all .3s ease}
+        .nav-menu.scrolled{position:fixed;top:0;left:0;right:0;background:transparent}
+        .nav-container{max-width:1400px;margin:0 auto;padding:0 20px;display:flex;justify-content:center;align-items:center;position:relative}
+        .nav-menu.scrolled .nav-container{justify-content:space-between}
+        .nav-logo{display:none;align-items:center;gap:12px}
+        .nav-menu.scrolled .nav-logo{display:flex}
+        .nav-logo-wrapper{width:70px;height:70px;flex-shrink:0}
+        .nav-logo-circle img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+        .nav-founder-name{font-size:16px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,0.85)}
+        .nav-founder-name sup{font-size:10px}
+        .nav-menu-center{flex:1;justify-content:center}
+        .nav-menu.scrolled .nav-menu-center{flex:0}
+        .nav-toggle{display:none;background:transparent;border:2px solid rgba(255,255,255,0.4);color:#fff;font-size:22px;padding:4px 13px;border-radius:5px;cursor:pointer;transition:all .3s}
+        .nav-toggle:hover{background:rgba(255,255,255,.1);border-color:#fff}
+        .nav-menu ul{list-style:none;display:flex;justify-content:center;gap:45px;margin:0;padding:0}
+        .nav-menu a{color:#fff;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:all .3s;position:relative}
+        .nav-menu a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:linear-gradient(90deg,#fff,#999);transition:width .3s}
+        .nav-menu a:hover::after,.nav-menu a.active::after{width:100%}
+        .nav-menu a:hover{color:#fff;text-shadow:0 0 15px rgba(255,255,255,.6)}
+        @media(max-width:992px){.nav-container{justify-content:center}.nav-menu{padding:0!important}.nav-menu.scrolled .nav-toggle{display:block}.nav-menu ul{position:absolute;top:100%;left:0;right:0;background:rgba(10,10,10,.97);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);flex-direction:column;gap:0;max-height:0;overflow:hidden;transition:max-height .5s;padding:0;border-top:1px solid rgba(255,255,255,.12);margin-top:12px}.nav-menu ul.active{max-height:500px;padding:20px 0}.nav-menu li{padding:10px 0;text-align:center;border-bottom:1px solid rgba(255,255,255,.06)}}
+        @media(max-width:768px){.search-box{font-size:14px;padding:10px 45px 10px 15px}.top-logo-wrapper{width:130px;height:130px}.top-logo-circle{width:130px;height:130px}             .footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+    gap: 40px;
+    margin-bottom: 40px;
+}}
+        @media(max-width:576px){.top-logo-wrapper{width:110px;height:110px}.top-logo-circle{width:110px;height:110px;border:3px solid rgba(150,150,150,.5)}.founder-label{font-size:11px;letter-spacing:1.5px}}
+        .projects-hero{min-height:45vh;display:flex;align-items:center;justify-content:center;padding:20px 0}
+        .projects-hero-content{text-align:center;z-index:2}
+        .projects-hero h1{font-size:3.5rem;font-weight:800;margin-bottom:1rem;text-shadow:0 0 30px rgba(150,150,150,.6)}
+        .highlight{background:linear-gradient(135deg,#999,#666);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .projects-hero p{font-size:1.2rem;color:rgba(255,255,255,.8);max-width:800px;margin:0 auto 1.5rem;line-height:1.8}
+        .stats-row{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin:1.5rem 0}
+        .stat-item{text-align:center;padding:18px 28px;background:rgba(255,255,255,.05);border:1px solid rgba(150,150,150,.25);border-radius:16px;min-width:140px;backdrop-filter:blur(10px)}
+        .stat-num{font-size:2rem;font-weight:800;background:linear-gradient(135deg,#ccc,#888);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .stat-label{font-size:.78rem;color:rgba(255,255,255,.55);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+        .tabs-wrapper{position:sticky;top:0;z-index:498;background:rgba(8,8,8,.94);backdrop-filter:blur(20px);border-bottom:1px solid rgba(150,150,150,.18)}
+        .tabs-scroll{display:flex;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:0 10px}
+        .tabs-scroll::-webkit-scrollbar{display:none}
+        .tab-btn{flex-shrink:0;padding:15px 20px;background:transparent;border:none;color:rgba(255,255,255,.5);font-size:.8rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:all .3s;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:7px}
+        .tab-btn i{font-size:.85rem}
+        .tab-btn:hover{color:#fff;background:rgba(255,255,255,.04)}
+        .tab-btn.active{color:#fff;border-bottom-color:#999;background:rgba(150,150,150,.08)}
+        .tab-count{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;background:rgba(150,150,150,.28);border-radius:50%;font-size:.68rem;color:#bbb}
+        .projects-section{padding:56px 0;display:none}
+        .projects-section.active{display:block}
+        .section-head{text-align:center;margin-bottom:46px}
+        .section-head h2{font-size:2.3rem;font-weight:800;margin-bottom:.8rem;text-shadow:0 0 20px rgba(150,150,150,.4)}
+        .section-head p{color:rgba(255,255,255,.6);font-size:1rem;max-width:680px;margin:0 auto}
+        .section-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;background:linear-gradient(135deg,#999,#555);border-radius:20px;font-size:.76rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px}
+        .proj-card{background:rgba(255,255,255,.04);backdrop-filter:blur(14px);border:1px solid rgba(150,150,150,.18);border-radius:20px;overflow:hidden;height:100%;display:flex;flex-direction:column;transition:all .4s;cursor:pointer;position:relative}
+        .proj-card:hover{transform:translateY(-10px);box-shadow:0 24px 68px rgba(0,0,0,.7),0 0 36px rgba(150,150,150,.14);border-color:rgba(150,150,150,.45)}
+        .proj-img{width:100%;height:210px;overflow:hidden;position:relative;flex-shrink:0}
+        .proj-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+        .proj-card:hover .proj-img img{transform:scale(1.08)}
+        .proj-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.6))}
+        .proj-img-fb{width:100%;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;flex-shrink:0;position:relative;overflow:hidden}
+        .proj-img-fb i.big-icon{font-size:3.2rem;color:rgba(255,255,255,.55);position:relative;z-index:1}
+        .proj-img-fb .fb-bg{position:absolute;inset:0}
+        .img-label{position:absolute;bottom:12px;left:14px;padding:4px 11px;border-radius:20px;font-size:.68rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;background:rgba(0,0,0,.5);border:1px solid rgba(150,150,150,.3);color:#ddd;z-index:2;display:flex;align-items:center;gap:5px}
+        .img-label i{font-size:.68rem}
+        .proj-body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column;gap:9px;position:relative;z-index:1}
+        .proj-cat{font-size:.68rem;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#777;display:flex;align-items:center;gap:6px}
+        .proj-cat i{font-size:.75rem}
+        .proj-title{font-size:1.02rem;font-weight:700;color:#fff;line-height:1.4;flex:1}
+        .proj-excerpt{font-size:.83rem;color:rgba(255,255,255,.52);line-height:1.65}
+        .proj-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)}
+        .proj-tag{padding:5px 12px;background:rgba(150,150,150,.1);border:1px solid rgba(150,150,150,.18);border-radius:20px;font-size:.7rem;font-weight:600;color:rgba(255,255,255,.68);display:flex;align-items:center;gap:6px}
+        .proj-tag i{font-size:.68rem}
+        .proj-arrow{width:32px;height:32px;border-radius:50%;background:rgba(150,150,150,.12);border:1px solid rgba(150,150,150,.28);display:flex;align-items:center;justify-content:center;color:#999;font-size:.78rem;transition:all .3s;flex-shrink:0}
+        .proj-card:hover .proj-arrow{background:rgba(150,150,150,.32);border-color:#aaa;color:#fff;transform:translateX(3px)}
+        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(14px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+        .modal-overlay.active{opacity:1;pointer-events:all}
+        .modal-box{background:rgba(15,15,15,.99);border:1px solid rgba(150,150,150,.22);border-radius:24px;width:100%;max-width:700px;max-height:92vh;overflow-y:auto;position:relative;transform:scale(.9) translateY(20px);transition:transform .3s;scrollbar-width:thin;scrollbar-color:rgba(150,150,150,.3) transparent}
+        .modal-overlay.active .modal-box{transform:scale(1) translateY(0)}
+        .modal-img-area{width:100%;height:240px;overflow:hidden;border-radius:24px 24px 0 0;position:relative}
+        .modal-img-area img{width:100%;height:100%;object-fit:cover;display:block}
+        .modal-img-grad{position:absolute;bottom:0;left:0;right:0;height:65%;background:linear-gradient(to top,rgba(15,15,15,1),transparent)}
+        .modal-img-fb{width:100%;height:200px;display:flex;align-items:center;justify-content:center;border-radius:24px 24px 0 0;position:relative;overflow:hidden}
+        .modal-img-fb i{font-size:4rem;color:rgba(255,255,255,.5);position:relative;z-index:1}
+        .modal-img-fb .fb-bg{position:absolute;inset:0}
+        .modal-close{position:absolute;top:16px;right:16px;width:35px;height:35px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(150,150,150,.4);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .3s;z-index:10}
+        .modal-close:hover{background:rgba(200,200,200,.2);transform:rotate(90deg)}
+        .modal-pad{padding:26px 32px 32px}
+        .modal-cat-row{font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#666;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+        .modal-cat-row i{color:#555;font-size:.78rem}
+        .modal-title{font-size:1.6rem;font-weight:800;margin-bottom:13px;background:linear-gradient(135deg,#ddd,#888);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.3}
+        .modal-desc{color:rgba(255,255,255,.7);line-height:1.8;font-size:.92rem;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid rgba(150,150,150,.1)}
+        .modal-label{font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#555;margin-bottom:12px;margin-top:18px;display:flex;align-items:center;gap:7px}
+        .modal-label i{font-size:.75rem}
+        .modal-feats{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+        .modal-feats li{padding:9px 13px;background:rgba(150,150,150,.06);border:1px solid rgba(150,150,150,.1);border-radius:10px;color:rgba(255,255,255,.75);font-size:.83rem;display:flex;align-items:center;gap:9px;line-height:1.3}
+        .modal-feats li i{color:#666;font-size:.7rem;flex-shrink:0}
+        .booking-cta{background:rgba(80,80,80,.2);border:1px solid rgba(150,150,150,.22);border-radius:14px;padding:18px 20px;margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+        .booking-cta p{font-size:.86rem;color:rgba(255,255,255,.65);margin:0;line-height:1.5}
+        .booking-cta strong{display:block;color:#fff;margin-bottom:3px}
+        .btn-book{padding:10px 22px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;border-radius:25px;font-size:.83rem;font-weight:700;cursor:pointer;transition:all .3s;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 16px rgba(37,211,102,.3)}
+        .btn-book:hover{background:linear-gradient(135deg,#2eeb72,#1aab78);transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,211,102,.5);color:#fff}
+        @media(max-width:600px){.modal-feats{grid-template-columns:1fr}.modal-pad{padding:20px 18px 22px}.modal-title{font-size:1.25rem}.modal-img-area{height:190px}}
+        .chat-widget{position:fixed;bottom:28px;right:28px;z-index:9000}
+        .chat-btn{width:58px;height:58px;background:linear-gradient(135deg,#888,#555);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.5),0 0 18px rgba(150,150,150,.25);transition:all .3s;border:none}
+        .chat-btn:hover{transform:scale(1.1)}
+        .chat-btn i{color:#fff;font-size:22px}
+        .chat-tooltip{position:absolute;bottom:66px;right:0;background:rgba(18,18,18,.95);border:1px solid rgba(150,150,150,.3);border-radius:12px;padding:10px 14px;white-space:nowrap;font-size:.8rem;color:rgba(255,255,255,.82);opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;backdrop-filter:blur(10px)}
+        .chat-widget:hover .chat-tooltip{opacity:1;transform:translateY(0)}
+        .chat-pulse{position:absolute;top:-3px;right:-3px;width:15px;height:15px;background:#4CAF50;border-radius:50%;animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
+        footer{background:transparent;padding:20px;margin-top:40px}
+        .footer-container{max-width:1400px;margin:0 auto}
+        .footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:40px;margin-bottom:40px}
+        .footer-section h3{font-size:20px;font-weight:700;color:#999;margin-bottom:15px;text-shadow:0 0 10px rgba(150,150,150,.5)}
+        .footer-section p{font-size:14px;color:#fff;line-height:1.8;margin-bottom:12px}
+        .footer-logo{display:flex;align-items:center;gap:15px;margin-bottom:20px}
+        .footer-logo img{width:50px;height:50px;border-radius:50%;border:2px solid rgba(150,150,150,.5)}
+        .footer-logo span{font-size:20px;font-weight:700;background:linear-gradient(135deg,#999,#666);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .footer-links{list-style:none;padding:0}
+        .footer-links li{margin-bottom:10px}
+        .footer-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:14px;transition:all .3s;display:inline-flex;align-items:center;gap:8px}
+        .footer-links a:hover{color:#999;padding-left:10px}
+        .footer-links a i{font-size:10px}
+        .social-icons{display:flex;gap:15px;margin-top:20px}
+        .social-icon{width:40px;height:40px;background:rgba(150,150,150,.2);border:1px solid rgba(150,150,150,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s}
+        .social-icon:hover{background:rgba(150,150,150,.4);border-color:#999;transform:translateY(-5px)}
+        .social-icon i{color:#fff;font-size:18px}
+        .newsletter-form input{width:100%;background:rgba(150,150,150,.1);border:1px solid rgba(150,150,150,.3);color:#fff;padding:12px;border-radius:8px;margin-bottom:10px;font-size:14px}
+        .newsletter-form input:focus{outline:none;border-color:#999}
+        .newsletter-form input::placeholder{color:rgba(255,255,255,.5)}
+        .newsletter-btn{width:100%;background:linear-gradient(135deg,#999,#666);color:#fff;padding:12px;border:none;border-radius:8px;font-weight:700;cursor:pointer;transition:all .3s;font-size:14px}
+        .newsletter-btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(150,150,150,.5)}
+        .footer-bottom{text-align:center;padding-top:30px;border-top:1px solid rgba(150,150,150,.2)}
+        .footer-bottom p{color:rgba(255,255,255,.5);font-size:13px;margin:10px 0}
+        .footer-bottom a{color:#999;text-decoration:none;font-weight:600;transition:all .3s}
+        .footer-bottom a:hover{color:#fff}
+        @media(max-width:992px){.projects-hero h1{font-size:2.5rem}.projects-section{padding:40px 0}}
+        @media(max-width:768px){.projects-hero h1{font-size:2rem}.projects-hero p{font-size:1rem}.tab-btn{padding:13px 15px;font-size:.74rem}}
+        @media(max-width:576px){.projects-hero h1{font-size:1.6rem}.section-head h2{font-size:1.75rem}}
+        /* Loading state */
+        .loading-state{text-align:center;padding:60px 20px;color:rgba(255,255,255,.5)}
+        .loading-state i{font-size:2.5rem;margin-bottom:16px;display:block;animation:spin 1s linear infinite;color:#888}
+        @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        .empty-grid{text-align:center;padding:60px 20px;color:rgba(255,255,255,.4)}
+        .empty-grid i{font-size:3rem;display:block;margin-bottom:14px;opacity:.3}
+    </style>
+</head>
+<body>
+<div class="cosmic-background"><div class="milky-way"></div><div class="stars-layer"></div></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOverlay(event)">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        <div id="mImgArea"></div>
+        <div class="modal-pad">
+            <div class="modal-cat-row"><i id="mCatIcon"></i><span id="mCat"></span></div>
+            <h2 class="modal-title" id="mTitle"></h2>
+            <p class="modal-desc" id="mDesc"></p>
+            <div class="modal-label"><i class="fas fa-star"></i> Key Highlights</div>
+            <ul class="modal-feats" id="mFeats"></ul>
+            <div class="booking-cta">
+                <div><strong>Interested in this project?</strong><p>Chat with our solar experts on WhatsApp — get instant pricing &amp; details.</p></div>
+                <button class="btn-book" onclick="bookOnWhatsApp()"><i class="fab fa-whatsapp"></i> Book on WhatsApp</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-bar-container">
+    <div class="search-wrapper">
+        <input type="text" class="search-box" id="searchInput" placeholder="Search for solar products, services, projects..." autocomplete="off">
+        <i class="fas fa-search" style="position:absolute;right:35px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.7);font-size:18px;pointer-events:none"></i>
+        <div class="search-results" id="searchResults"></div>
+    </div>
+</div>
+
+    <!-- Top Logo Section -->
+    <div class="top-logo-section" id="topLogoSection">
+        <div class="top-logo">
+            <div class="top-logo-wrapper">
+                <div class="top-logo-circle">
+                    <img src="images/logo-new.png" alt="Shivolution Private Limited">
+                </div>
+            </div>
+            <div class="founder-name-section">
+                <div class="founder-label">SUMIT</div>
+            </div>
+        </div>
+    </div>
+
+<!-- Navigation -->
+<nav class="nav-menu" id="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <div class="nav-logo-wrapper">
+                <div class="nav-logo-circle">
+                    <a href="index.html"><img src="images/logo-new.png" alt="Shivolution Logo"></a>
+                </div>
+            </div>
+            <span class="nav-founder-name">SUMIT<sup>™</sup></span>
+        </div>
+        <div class="nav-menu-center">
+            <ul id="navMenu">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="services.html">SERVICES</a></li>
+                <li><a href="gallery.html">GALLERY</a></li>
+                <li><a href="blogs.html">BLOGS</a></li>
+                <li><a href="products.html">PRODUCTS</a></li>
+                <li><a href="projects.html" class="active">PROJECTS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+        <button class="nav-toggle" onclick="toggleNav()"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="projects-hero">
+    <div class="container">
+        <div class="projects-hero-content" data-aos="fade-up">
+            <h1>Our Solar <span class="highlight">Projects</span></h1>
+            <p>Transforming energy across sectors — from smart cities to villages, agriculture to industry, homes to highways</p>
+            <div class="stats-row">
+                <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Projects Completed</div></div>
+                <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">Sectors Covered</div></div>
+                <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Cities Across India</div></div>
+                <div class="stat-item"><div class="stat-num">100 MW+</div><div class="stat-label">Capacity Installed</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TABS (dynamically generated) -->
+<div class="tabs-wrapper">
+    <div class="tabs-scroll" id="tabsScroll">
+        <!-- tabs inject honge JS se -->
+    </div>
+</div>
+
+<!-- SECTIONS (dynamically generated) -->
+<div id="sectionsContainer"></div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo"><img src="images/logo-new.png" alt="Shivolution"><span>SHIVOLUTION</span></div>
+                <p>Shivolution Private Limited is committed to transforming energy consumption through clean, efficient, and sustainable solar power solutions for a better tomorrow.</p>
+                <div class="social-icons">
+                    <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
+                    <div class="social-icon"><i class="fab fa-twitter"></i></div>
+                    <div class="social-icon"><i class="fab fa-linkedin-in"></i></div>
+                    <div class="social-icon"><i class="fab fa-instagram"></i></div>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                    <li><a href="products.html"><i class="fas fa-chevron-right"></i> Products</a></li>
+                    <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Projects</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <ul class="footer-links">
+                    <li><a href="services.html"><i class="fas fa-chevron-right"></i> Solar Installation</a></li>
+                    <li><a href="services.html"><i class="fas fa-chevron-right"></i> Manufacturing &amp; Trading</a></li>
+                    <li><a href="services.html"><i class="fas fa-chevron-right"></i> Maintenance Services</a></li>
+                    <li><a href="services.html"><i class="fas fa-chevron-right"></i> Solar Consultancy</a></li>
+                    <li><a href="services.html"><i class="fas fa-chevron-right"></i> Research &amp; Innovation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe for updates on solar solutions and renewable energy innovations!</p>
+                <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Shivolution Private Limited. All Rights Reserved.</p>
+            <p>Developed by: <a href="https://maharishidigitalhub.com" target="_blank">Maharishi Digital Hub</a></p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:1000,once:true,offset:80});
+
+// ─── CONFIG ──────────────────────────────────────────────────
+const API_URL    = 'api/projects.php';   // apna actual path yahan likho
+const WA_NUMBER  = '919286100737';       // WhatsApp number
+
+// ─── TAB META (label, icon, description) ─────────────────────
+// Admin se tab_key aata hai, yahan sirf display info store hai
+const TAB_META = {
+    'smart-city':    {label:'Smart City',       icon:'fas fa-city',             desc:'Comprehensive solar infrastructure for modern urban development including street lighting, public facilities, smart grids, and renewable energy systems.'},
+    'private-sector':{label:'Private Sector',   icon:'fas fa-building',         desc:'Large-scale solar installations for schools, hospitals, malls, industries, and housing colonies — empowering the private sector with clean energy.'},
+    'marine':        {label:'Marine',           icon:'fas fa-water',            desc:'Solar solutions designed for ocean and marine environments — from boats and ships to desalination plants and marine search lights.'},
+    'education':     {label:'Education',        icon:'fas fa-graduation-cap',   desc:'Powering the future of learning — solar energy for schools, colleges, smart classrooms, computer labs, and educational institutions.'},
+    'healthcare':    {label:'Healthcare',       icon:'fas fa-hospital',         desc:'Reliable solar power for hospitals, medicine refrigeration, air purification, and water purification systems in healthcare facilities.'},
+    'agriculture':   {label:'Agriculture',      icon:'fas fa-seedling',         desc:'Sustainable solar solutions for modern farming — grain storage, pumping systems, fencing, cold storage, and green farmhouses.'},
+    'village':       {label:'Village',          icon:'fas fa-home',             desc:'Bringing clean energy to rural India — solar power plants, street lights, water solutions, and purification systems for villages.'},
+    'solar-homes':   {label:'Solar Homes',      icon:'fas fa-house-user',       desc:'Complete residential solar solutions — On-Grid, Off-Grid, and Hybrid systems for maximum efficiency, savings, and home energy independence.'},
+    'security':      {label:'Security',         icon:'fas fa-shield-alt',       desc:'Intelligent solar-powered security systems — CCTV cameras, electric fencing, and motion sensors for homes, farms, and commercial properties.'},
+    'solar-way':     {label:'Solar Way',        icon:'fas fa-road',             desc:'Smart solar infrastructure for roads and highways — street lights, cameras, EV charging, road lights, and mobility solutions.'},
+    'industrial':    {label:'Industrial',       icon:'fas fa-industry',         desc:'High-capacity solar for factories, warehouses, manufacturing plants, and logistics hubs — maximize productivity, minimize energy costs.'},
+    'ev-transport':  {label:'EV & Transport',   icon:'fas fa-charging-station', desc:'Solar-powered solutions for the future of mobility — EV charging, traffic signals, smart parking, and green transportation platforms.'},
+};
+
+// ─── STATE ───────────────────────────────────────────────────
+let P = {};           // { tab_key: [project, ...] }
+let _currentProject = null;
+let _activeTab = null;
+
+// ─── FETCH FROM API ──────────────────────────────────────────
+async function loadProjects() {
+    document.getElementById('sectionsContainer').innerHTML =
+        '<div class="loading-state container"><i class="fas fa-spinner"></i><p>Projects load ho rahe hain...</p></div>';
+
+    try {
+        const res = await fetch(API_URL + '?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const raw = await res.text();          // text pehle lo
+        let data;
+        try { data = JSON.parse(raw); }
+        catch(e) { console.error('JSON parse error:', raw.substring(0,200)); throw e; }
+
+        if (!Array.isArray(data)) {
+            console.error('API ne array nahi diya:', data);
+            data = [];
+        }
+
+        // Group by tab_key
+        P = {};
+        data.forEach(proj => {
+            const k = (proj.tab_key || 'smart-city').trim();
+            if (!P[k]) P[k] = [];
+            P[k].push(proj);
+        });
+
+        console.log('Loaded tabs:', Object.keys(P), '| Total projects:', data.length);
+
+        buildTabs();
+        buildSections();   // sections + grids ek saath inject
+
+        // First tab activate karo
+        const firstKey = (_activeTab && P[_activeTab]) ? _activeTab : (Object.keys(P)[0] || null);
+        if (firstKey) switchTab(firstKey);
+        AOS.refresh();
+
+    } catch (err) {
+        console.error('API Error:', err);
+        document.getElementById('sectionsContainer').innerHTML =
+            '<div class="loading-state container"><i class="fas fa-exclamation-triangle" style="animation:none;color:#f87171"></i><p style="color:rgba(255,100,100,.7)">Projects load nahi hue. Page refresh karo ya console check karo.</p></div>';
+    }
+}
+
+// ─── BUILD TABS ───────────────────────────────────────────────
+function buildTabs() {
+    const scroll = document.getElementById('tabsScroll');
+    // Only show tabs that have projects
+    const tabKeys = Object.keys(TAB_META).filter(k => P[k] && P[k].length > 0);
+    if (tabKeys.length === 0) return;
+
+    scroll.innerHTML = tabKeys.map((key, i) => {
+        const meta  = TAB_META[key] || {label: key, icon: 'fas fa-solar-panel'};
+        const count = (P[key] || []).length;
+        return `<button class="tab-btn${i===0?' active':''}" onclick="switchTab('${key}')" data-tab="${key}">
+            <i class="${meta.icon}"></i> ${meta.label} <span class="tab-count">${count}</span>
+        </button>`;
+    }).join('');
+}
+
+// ─── BUILD SECTIONS ───────────────────────────────────────────
+function buildSections() {
+    const container = document.getElementById('sectionsContainer');
+    // All tabs from TAB_META order, only those with data
+    const tabKeys = Object.keys(TAB_META).filter(k => P[k] && P[k].length > 0);
+
+    if (tabKeys.length === 0) {
+        container.innerHTML = '<div class="loading-state container"><i class="fas fa-solar-panel" style="animation:none;opacity:.3"></i><p>Koi active project nahi mila. Admin se add karwao.</p></div>';
+        return;
+    }
+
+    // Build sections HTML
+    let html = '';
+    tabKeys.forEach((key, i) => {
+        const meta = TAB_META[key] || {label: key, icon: 'fas fa-solar-panel', desc: ''};
+        html += `<section class="projects-section" id="tab-${key}">
+            <div class="container">
+                <div class="section-head" data-aos="fade-up">
+                    <span class="section-badge"><i class="${meta.icon}"></i> ${meta.label}</span>
+                    <h2>${meta.label} Solar Power Projects</h2>
+                    <p>${meta.desc}</p>
+                </div>
+                <div class="row g-4" id="grid-${key}"></div>
+            </div>
+        </section>`;
+    });
+    container.innerHTML = html;
+
+    // NOW inject cards into each grid (after DOM is updated)
+    tabKeys.forEach(key => {
+        const grid = document.getElementById('grid-' + key);
+        if (!grid) return;
+        const arr = P[key] || [];
+        if (!arr.length) {
+            grid.innerHTML = '<div class="col-12 empty-grid"><i class="fas fa-solar-panel"></i><p>Is section mein abhi koi project nahi hai.</p></div>';
+            return;
+        }
+        let cards = '';
+        arr.forEach((p, i) => {
+            cards += buildCard(p, key, i);
+        });
+        grid.innerHTML = cards;
+    });
+}
+
+// ─── BUILD ONE CARD ───────────────────────────────────────────
+function buildCard(p, key, i) {
+    const icon    = p.icon     || 'fas fa-solar-panel';
+    const cat     = p.category || '';
+    const title   = p.title    || '';
+    const excerpt = (p.description || '').substring(0, 105);
+    const delay   = (i % 3) * 100 + 100;
+
+    return `<div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="${delay}">
+        <div class="proj-card" onclick="openModal('${key}',${i})">
+            ${buildImgBlock(p, true)}
+            <div class="proj-body">
+                <div class="proj-cat"><i class="${icon}"></i>${cat}</div>
+                <div class="proj-title">${title}</div>
+                <div class="proj-excerpt">${excerpt}&hellip;</div>
+                <div class="proj-foot">
+                    <span class="proj-tag"><i class="fas fa-eye"></i> View Details</span>
+                    <div class="proj-arrow"><i class="fas fa-arrow-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>`;
+}
+
+// ─── IMAGE BLOCK HELPER ───────────────────────────────────────
+function buildImgBlock(p, cardMode) {
+    const icon = p.icon || 'fas fa-solar-panel';
+    const cat  = p.category || '';
+
+    if (p.img) {
+        if (cardMode) {
+            return `<div class="proj-img">
+                <img src="${p.img}" alt="${cat}" loading="lazy" onerror="this.parentElement.outerHTML=buildIconBlock('${icon.replace(/'/g,'\\x27')}','${cat.replace(/'/g,'\\x27')}',true)">
+                <div class="proj-img-overlay"></div>
+                <div class="img-label"><i class="${icon}"></i> ${cat}</div>
+            </div>`;
+        } else {
+            return `<div class="modal-img-area">
+                <img src="${p.img}" alt="${cat}" loading="lazy" onerror="this.parentElement.outerHTML=buildIconBlock('${icon.replace(/'/g,'\\x27')}','${cat.replace(/'/g,'\\x27')}',false)">
+                <div class="modal-img-grad"></div>
+            </div>`;
+        }
+    }
+    return buildIconBlock(icon, cat, cardMode);
+}
+
+function buildIconBlock(icon, cat, cardMode) {
+    if (cardMode) {
+        return `<div class="proj-img-fb" style="background:linear-gradient(135deg,#1a1a1a,#0a0a0a)">
+            <div class="fb-bg"></div>
+            <i class="${icon} big-icon"></i>
+            <div class="img-label"><i class="${icon}"></i> ${cat}</div>
+        </div>`;
+    }
+    return `<div class="modal-img-fb" style="background:linear-gradient(135deg,#1a1a1a,#0a0a0a)">
+        <div class="fb-bg"></div>
+        <i class="${icon}"></i>
+    </div>`;
+}
+
+// ─── MODAL ───────────────────────────────────────────────────
+function openModal(key, idx) {
+    const p = (P[key] || [])[idx];
+    if (!p) return;
+    _currentProject = p;
+
+    document.getElementById('mImgArea').innerHTML = buildImgBlock(p, false);
+    document.getElementById('mCatIcon').className = p.icon || 'fas fa-solar-panel';
+    document.getElementById('mCat').textContent   = p.category || '';
+    document.getElementById('mTitle').innerHTML   = p.title || '';
+    document.getElementById('mDesc').textContent  = p.description || '';
+
+    // feats — API returns array (feats field)
+    const feats = Array.isArray(p.feats) ? p.feats : [];
+    document.getElementById('mFeats').innerHTML = feats.length
+        ? feats.map(f => `<li><i class="fas fa-check-circle"></i>${f}</li>`).join('')
+        : '<li><i class="fas fa-check-circle"></i>Details available on request</li>';
+
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function closeModalOnOverlay(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ─── WHATSAPP ─────────────────────────────────────────────────
+function bookOnWhatsApp() {
+    if (!_currentProject) return;
+    const p     = _currentProject;
+    const title = p.title || '';
+    const desc  = p.description || '';
+    const feats = Array.isArray(p.feats) ? p.feats.join(', ') : '';
+    const msg   =
+`🌞 *Project Booking Inquiry – Shivolution Solar*
+
+Hello! I'm interested in the following solar project:
+
+📌 *Project:* ${title}
+🏷️ *Sector:* ${p.category || ''}
+📝 *About:* ${desc}
+✅ *Key Features:* ${feats}
+
+Please share more details, pricing, and availability.
+
+Thank you! 🙏`;
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// ─── TABS ────────────────────────────────────────────────────
+function switchTab(id) {
+    _activeTab = id;
+    document.querySelectorAll('.projects-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const sec = document.getElementById('tab-' + id);
+    const btn = document.querySelector(`[data-tab="${id}"]`);
+    if (sec) sec.classList.add('active');
+    if (btn) {
+        btn.classList.add('active');
+        btn.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+    }
+    AOS.refresh();
+}
+
+// ─── NAV ─────────────────────────────────────────────────────
+const navbar      = document.getElementById('navbar');
+const topLogo     = document.getElementById('topLogoSection');
+const tabsWrapper = document.querySelector('.tabs-wrapper');
+
+function updateTabsTop() {
+    tabsWrapper.style.top = window.pageYOffset > 100 ? navbar.offsetHeight + 'px' : '0px';
+}
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 100) { navbar.classList.add('scrolled'); if(topLogo) topLogo.style.display='none'; }
+    else { navbar.classList.remove('scrolled'); if(topLogo) topLogo.style.display='flex'; }
+    updateTabsTop();
+});
+window.addEventListener('resize', updateTabsTop);
+function toggleNav() { document.getElementById('navMenu').classList.toggle('active'); }
+
+// ─── SEARCH ──────────────────────────────────────────────────
+const SD = [
+    {title:'Solar Projects',      desc:'All project categories',          icon:'fa-solar-panel',    url:'projects.html'},
+    {title:'Smart City Projects', desc:'City-scale solar installations',  icon:'fa-city',           url:'projects.html'},
+    {title:'Products',            desc:'Solar panels, inverters, batteries',icon:'fa-box',          url:'products.html'},
+    {title:'Services',            desc:'Installation, consultancy, maintenance',icon:'fa-concierge-bell',url:'services.html'},
+    {title:'Contact',             desc:'Get in touch with us',            icon:'fa-envelope',       url:'contact.html'},
+    {title:'About Us',            desc:'Know about Shivolution',          icon:'fa-info-circle',    url:'about.html'},
+];
+const sInput   = document.getElementById('searchInput');
+const sResults = document.getElementById('searchResults');
+sInput.addEventListener('input', function() {
+    const q = this.value.toLowerCase().trim();
+    if (!q) { sResults.classList.remove('active'); return; }
+    const f = SD.filter(i => i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+    sResults.innerHTML = f.length
+        ? f.map(i => `<div class="search-result-item" onclick="window.location.href='${i.url}'">
+            <i class="fas ${i.icon} search-result-icon"></i>
+            <div class="search-result-content">
+                <div class="search-result-title">${i.title}</div>
+                <div class="search-result-desc">${i.desc}</div>
+            </div></div>`).join('')
+        : '<div class="no-results">No results found</div>';
+    sResults.classList.add('active');
+});
+document.addEventListener('click', e => {
+    if (!sInput.contains(e.target) && !sResults.contains(e.target)) sResults.classList.remove('active');
+});
+
+// ─── MISC ─────────────────────────────────────────────────────
+function openChat() { window.location.href = 'contact.html'; }
+function handleNewsletter(e) { e.preventDefault(); alert('Thank you for subscribing!'); e.target.reset(); }
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+    if ((e.ctrlKey||e.metaKey) && ['c','u','s','p'].includes(e.key.toLowerCase())) e.preventDefault();
+    if (e.key === 'F12') e.preventDefault();
+});
+
+// ─── INIT ─────────────────────────────────────────────────────
+loadProjects();
+</script>
+</body>
+</html>

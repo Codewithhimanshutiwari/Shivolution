@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Shivolution | Solar & Renewable Energy Company</title>
+    <meta name="description" content="Learn about Shivolution Private Limited, our vision, mission, values, and commitment to delivering sustainable solar and renewable energy solutions.">
+    <meta name="keywords" content="about solar company, renewable energy company India, solar power company profile, clean energy mission, solar innovation company">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="shortcut icon" href="images/logo-new.png" type="image/png">
+    <style>
+        :host, :root{ scroll-behavior: smooth; overflow-x: hidden; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow-x: hidden; background: #000; color: #fff; }
+        .cosmic-background { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; background: radial-gradient(ellipse at center, #2a2a2a 0%, #1a1a1a 70%, #000 100%); overflow: hidden; }
+        .milky-way { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: url('images/hero.png'); background-size: cover; background-position: center center; background-repeat: no-repeat; background-attachment: fixed; opacity: 0.6; filter: brightness(0.7); z-index: -1; }
+        .stars-layer { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-image: radial-gradient(2px 2px at 20% 30%, white, transparent), radial-gradient(2px 2px at 60% 70%, white, transparent), radial-gradient(1px 1px at 50% 50%, white, transparent), radial-gradient(1px 1px at 80% 10%, white, transparent), radial-gradient(2px 2px at 90% 60%, white, transparent), radial-gradient(1px 1px at 33% 50%, white, transparent), radial-gradient(1px 1px at 66% 30%, white, transparent); background-repeat: repeat; background-size: 250px 250px; animation: twinkle 4s ease-in-out infinite; z-index: -1; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+        /* ── SEARCH ── */
+        .search-bar-container { background: transparent; padding: 15px 0;  position: relative; z-index: 100; }
+        .search-wrapper { max-width: 600px; margin: 0 auto; padding: 0 20px; position: relative; }
+        .search-box { width: 100%; background: transparent; border: 2px solid rgba(150,150,150,0.3); border-radius: 50px; padding: 12px 50px 12px 20px; color: #fff; font-size: 15px; transition: all 0.3s; }
+        .search-box:focus { outline: none; border-color: #fff; background: rgba(255,255,255,0.08); box-shadow: 0 0 20px rgba(255,255,255,0.15); }
+        .search-box::placeholder { color: rgba(255,255,255,0.5); }
+        .search-icon { position: absolute; right: 35px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,0.7); font-size: 18px; pointer-events: none; }
+        .search-results { position: absolute; top: 100%; left: 20px; right: 20px; background: rgba(20,20,20,0.97); color: #fff; backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); border-radius: 15px; margin-top: 10px; max-height: 300px; overflow-y: auto; display: none; z-index: 1001; }
+        .search-results.active { display: block; }
+        .search-result-item { padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.07); cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 15px; }
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-item:hover { background: rgba(255,255,255,0.08); padding-left: 25px; }
+        .search-result-icon { color: #fff; font-size: 18px; min-width: 20px; }
+        .search-result-content { flex: 1; }
+        .search-result-title { color: #fff; font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+        .search-result-desc { color: rgba(255,255,255,0.6); font-size: 12px; }
+        .no-results { padding: 20px; text-align: center; color: rgba(255,255,255,0.6); font-size: 14px; }
+
+        /* ── TOP LOGO ── */
+        .top-logo-section { padding: 40px 20px;  display: flex; justify-content: center; align-items: center; min-height: 200px; }
+        .top-logo { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; width: 100%; max-width: 600px; margin: 0 auto; }
+        .top-logo-wrapper { position: relative; width: 180px; height: 180px; flex-shrink: 0; }
+        .top-logo-circle { width: 180px; height: 180px; border-radius: 50%; overflow: hidden; position: relative; z-index: 2; }
+        .top-logo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .founder-name-section { text-align: center; }
+        .founder-label { font-size: 14px; color: #fff; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; font-weight: 700; }
+        .founder-name sup { font-size: 16px; margin-left: 2px; top: -0.8em; }
+
+        /* ── NAV — blogs/about style (white) ── */
+        .nav-menu { background: transparent; padding: 15px 0; position: relative; z-index: 999; transition: all 0.3s ease; }
+        .nav-menu.scrolled { position: fixed; top: 0; left: 0; right: 0; background: transparent; }        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: center; align-items: center; position: relative; }
+        .nav-menu.scrolled .nav-container { justify-content: space-between; }
+        .nav-logo { display: none; align-items: center; gap: 12px; }
+        .nav-menu.scrolled .nav-logo { display: flex; }
+        .nav-logo-wrapper { width: 70px; height: 70px; flex-shrink: 0; }
+        .nav-logo-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+        .nav-founder-name { font-size: 16px; font-weight: 700; letter-spacing: 1.5px; color: rgba(255,255,255,0.85); }
+        .nav-founder-name sup { font-size: 10px; }
+        .nav-menu-center { flex: 1; justify-content: center; }
+        .nav-menu.scrolled .nav-menu-center { flex: 0; }
+        .nav-toggle { display: none; background: transparent; border: 2px solid rgba(255,255,255,0.4); color: #fff; font-size: 22px; padding: 4px 13px; border-radius: 5px; cursor: pointer; transition: all 0.3s; }
+        .nav-toggle:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+        .nav-menu ul { list-style: none; display: flex; justify-content: center; gap: 45px; margin: 0; padding: 0; }
+        .nav-menu a { color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; position: relative; }
+        .nav-menu a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #fff, #999); transition: width 0.3s; }
+        .nav-menu a:hover::after, .nav-menu a.active::after { width: 100%; }
+        .nav-menu a:hover { color: #fff; text-shadow: 0 0 15px rgba(255,255,255,0.6); }
+        @media(max-width:992px) {
+            .nav-container { justify-content: center; }
+            .nav-menu { padding: 0 !important; }
+            .nav-menu.scrolled .nav-toggle { display: block; }
+            .nav-menu ul { position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,10,10,0.97); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); flex-direction: column; gap: 0; max-height: 0; overflow: hidden; transition: max-height 0.5s; padding: 0; border-top: 1px solid rgba(255,255,255,0.12); margin-top: 12px; }
+            .nav-menu ul.active { max-height: 500px; padding: 20px 0; }
+            .nav-menu li { padding: 10px 0; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        }
+
+        @media (max-width: 992px) {
+            .nav-container { justify-content: center; }
+            .nav-menu { padding: 0 !important; }
+            .nav-menu.scrolled .nav-toggle { display: block; }
+            .nav-menu ul { position: absolute; top: 100%; left: 0; right: 0; background: transparent; flex-direction: column; gap: 0; max-height: 0; overflow: hidden; transition: max-height 0.5s ease; padding: 0; border-top: 1px solid rgba(255,255,255,0.12); margin-top: 12px; }
+            .nav-menu ul.active { max-height: 500px; padding: 20px 0; }
+            .nav-menu li { padding: 10px 0; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.06); }
+            .top-logo-section { padding: 30px 15px; min-height: 180px; }
+            .top-logo { flex-direction: column; gap: 15px; }
+            .top-logo-wrapper { width: 150px; height: 150px; }
+            .top-logo-circle { width: 150px; height: 150px; }
+        }
+        @media (max-width: 768px) {
+            .search-wrapper { max-width: 100%; }
+            .search-box { font-size: 14px; padding: 10px 45px 10px 15px; }
+            .search-icon { right: 30px; font-size: 16px; }
+            .top-logo-section { padding: 20px 10px; min-height: 160px; }
+            .top-logo-wrapper { width: 130px; height: 130px; }
+            .top-logo-circle { width: 130px; height: 130px; }
+            .nav-menu a { font-size: 14px; }
+            .nav-founder-name { font-size: 14px; letter-spacing: 1px; }
+        }
+        @media (max-width: 576px) {
+            .top-logo-section { padding: 20px 10px; min-height: 140px; }
+            .top-logo-wrapper { width: 110px; height: 110px; }
+            .top-logo-circle { width: 110px; height: 110px; border: 3px solid rgba(150,150,150,0.5); }
+            .founder-label { font-size: 11px; letter-spacing: 1.5px; }
+            .nav-menu a { font-size: 14px; }
+            .nav-founder-name { font-size: 12px; letter-spacing: 1px; }
+        }
+
+        /* ── HERO ── */
+        .about-hero { min-height: 50vh; display: flex; align-items: center; justify-content: center; position: relative; padding: 20px 0px; }
+        .about-hero-content { text-align: center; z-index: 2; }
+        .about-hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem; text-shadow: 0 0 30px rgba(255,255,255,0.3); }
+        /* ── HIGHLIGHT — blogs-style white gradient ── */
+        .about-hero .highlight { background: linear-gradient(135deg, #fff, #aaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .about-hero p { font-size: 1.3rem; color: rgba(255,255,255,0.8); max-width: 900px; margin: 0 auto; line-height: 1.8; }
+
+        /* ── SECTIONS ── */
+        section { padding: 20px 0px; position: relative; }
+        .section-title { font-size: 2.8rem; font-weight: 700; text-align: center; margin-bottom: 1rem; text-shadow: 0 0 20px rgba(255,255,255,0.2); }
+        .section-subtitle { text-align: center; font-size: 1.2rem; color: rgba(255,255,255,0.7); margin-bottom: 4rem; }
+
+        .mission-card { background: rgba(60,60,60,0.4); backdrop-filter: blur(10px); padding: 20px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); transition: all 0.4s; height: 100%; position: relative; overflow: hidden; }
+        .mission-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%); transform: scale(0); transition: transform 0.6s; }
+        .mission-card:hover::before { transform: scale(1); }
+        .mission-card:hover { transform: translateY(-15px); box-shadow: 0 20px 60px rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.5); }
+        .mission-icon { width: 100px; height: 100px; background: linear-gradient(135deg, #fff, #aaa); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; box-shadow: 0 10px 30px rgba(255,255,255,0.2); position: relative; z-index: 2; }
+        .mission-icon i { font-size: 3rem; color: #000; }
+        .mission-card h3 { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; text-align: center; position: relative; z-index: 2; }
+        .mission-card p { color: rgba(255,255,255,0.8); font-size: 1.1rem; line-height: 1.9; text-align: center; position: relative; z-index: 2; }
+
+        .value-card { background: rgba(60,60,60,0.4); backdrop-filter: blur(10px); padding: 20px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.15); transition: all 0.4s; height: 100%; text-align: center; position: relative; overflow: hidden; }
+        .value-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%); transform: scale(0); transition: transform 0.6s; }
+        .value-card:hover::before { transform: scale(1); }
+        .value-card:hover { transform: translateY(-10px); box-shadow: 0 20px 60px rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.5); }
+        .value-icon { width: 70px; height: 70px; background: linear-gradient(135deg, #fff, #aaa); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; position: relative; z-index: 2; }
+        .value-icon i { font-size: 2rem; color: #000; }
+        .value-card h4 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; position: relative; z-index: 2; }
+        .value-card p { color: rgba(255,255,255,0.7); line-height: 1.6; position: relative; z-index: 2; }
+
+        .service-card-grid { background: rgba(60,60,60,0.4); backdrop-filter: blur(10px); padding: 30px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.15); transition: all 0.4s; height: 100%; text-align: center; }
+        .service-card-grid:hover { transform: translateY(-10px); box-shadow: 0 20px 60px rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.5); }
+        .service-icon { width: 80px; height: 80px; background: linear-gradient(135deg, #fff, #aaa); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 10px 30px rgba(255,255,255,0.2); }
+        .service-icon i { font-size: 2.5rem; color: #000; }
+        .service-card-grid h4 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; }
+        .service-card-grid p { color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+        .stats-section { background: rgba(40,40,40,0.5); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,0.12); border-bottom: 1px solid rgba(255,255,255,0.12); }
+        .stat-box { text-align: center; padding: 2rem; transition: all 0.3s; }
+        .stat-box:hover { transform: scale(1.08); }
+        .stat-box i { font-size: 3rem; color: #fff; margin-bottom: 1rem; }
+        .stat-box .counter { font-size: 3rem; font-weight: 800; color: #fff; text-shadow: 0 0 20px rgba(255,255,255,0.35); }
+        .stat-box p { font-size: 1.1rem; margin-top: 0.5rem; color: rgba(255,255,255,0.8); }
+
+        .team-section { padding: 80px 0; }
+        .team-member-card { background: rgba(60,60,60,0.4); backdrop-filter: blur(10px); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); transition: all 0.4s; height: 100%; text-align: center; position: relative; overflow: hidden; }
+        .team-member-card::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%); transform: scale(0); transition: transform 0.6s; }
+        .team-member-card:hover::before { transform: scale(1); }
+        .team-member-card:hover { transform: translateY(-15px); box-shadow: 0 20px 60px rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.5); }
+        .team-member-img { width: 200px; height: 200px; border-radius: 50%; margin: 0 auto 2rem; overflow: hidden; border: 4px solid rgba(255,255,255,0.3); box-shadow: 0 10px 40px rgba(255,255,255,0.2); position: relative; z-index: 2; }
+        .team-member-img img { width: 100%; height: 100%; object-fit: cover; }
+        .team-member-card h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; position: relative; z-index: 2; background: linear-gradient(135deg, #fff, #aaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .team-member-card .position { font-size: 1.2rem; color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; font-weight: 600; position: relative; z-index: 2; }
+        .team-member-card p { color: rgba(255,255,255,0.7); line-height: 1.8; font-size: 1.05rem; position: relative; z-index: 2; }
+
+        .team-text-card { background: rgba(60,60,60,0.4); backdrop-filter: blur(10px); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); transition: all 0.4s; }
+        .team-text-card:hover { box-shadow: 0 20px 60px rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); }
+        .team-text-card p { color: rgba(255,255,255,0.85); font-size: 1.1rem; line-height: 2; text-align: left; }
+
+        /* ── FOOTER — blogs-style ── */
+        footer { background: transparent; padding: 20px; position: relative; margin-top: 40px; }
+        .footer-container { max-width: 1400px; margin: 0 auto; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-section h3 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 15px; }
+        .footer-section p { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 12px; }
+        .footer-logo { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .footer-logo img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); }
+        .footer-logo span { font-size: 19px; font-weight: 700; background: linear-gradient(135deg, #fff, #aaa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; }
+        .footer-links a:hover { color: #fff; padding-left: 8px; }
+        .footer-links a i { font-size: 10px; }
+        .social-icons { display: flex; gap: 12px; margin-top: 18px; }
+        .social-icon { width: 38px; height: 38px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; }
+        .social-icon:hover { background: rgba(255,255,255,0.25); border-color: #fff; transform: translateY(-4px); }
+        .social-icon i { color: #fff; font-size: 16px; }
+        .newsletter-form input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 11px 14px; border-radius: 8px; margin-bottom: 10px; font-size: 14px; }
+        .newsletter-form input:focus { outline: none; border-color: #fff; background: rgba(255,255,255,0.1); }
+        .newsletter-form input::placeholder { color: rgba(255,255,255,0.4); }
+        .newsletter-btn { width: 100%; background: linear-gradient(135deg, #fff, #ccc); color: #000; padding: 11px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; transition: all 0.3s; }
+        .newsletter-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,255,255,0.25); }
+        .footer-bottom { text-align: center; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.12); }
+        .footer-bottom p { color: rgba(255,255,255,0.4); font-size: 13px; margin: 8px 0; }
+        .footer-bottom a { color: #fff; text-decoration: none; font-weight: 600; transition: all 0.3s; }
+        .footer-bottom a:hover { color: #ccc; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+        @media (max-width: 1024px) { .footer-content { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 0!important; } .footer-bottom { font-size: 12px; padding-top: 5px; } }
+        @media (max-width: 992px) { .about-hero h1 { font-size: 2.5rem; } .section-title { font-size: 2rem; } .top-logo-section { padding: 20px 15px; min-height: 180px; } .top-logo { flex-direction: column; gap: 20px; } .top-logo-wrapper { width: 150px; height: 150px; } .top-logo-circle { width: 150px; height: 150px; } }
+        @media (max-width: 768px) { .about-hero { padding: 20px 20px; } .about-hero h1 { font-size: 2rem; } .about-hero p { font-size: 1.1rem; } section { padding: 60px 20px; } .mission-card { padding: 30px; } .team-member-img { width: 150px; height: 150px; } .team-text-card { padding: 25px; } .footer-content { grid-template-columns: repeat(auto-fit,minmax(250px,1fr)) !important; } }
+        @media (max-width: 576px) { .about-hero h1 { font-size: 1.6rem; } .section-title { font-size: 1.5rem; } .mission-icon { width: 80px; height: 80px; } .mission-icon i { font-size: 2.5rem; } .team-member-img { width: 130px; height: 130px; } .team-member-card h3 { font-size: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="cosmic-background">
+        <div class="milky-way"></div>
+        <div class="stars-layer"></div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar-container">
+        <div class="search-wrapper">
+            <input type="text" class="search-box" id="searchInput" placeholder="Search for solar products, services, projects..." autocomplete="off">
+            <i class="fas fa-search search-icon"></i>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Top Logo Section -->
+    <div class="top-logo-section" id="topLogoSection">
+        <div class="top-logo">
+            <div class="top-logo-wrapper">
+                <div class="top-logo-circle">
+                    <img src="images/logo-new.png" alt="Shivolution Private Limited">
+                </div>
+            </div>
+            <div class="founder-name-section">
+                <div class="founder-label">SUMIT</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="nav-logo-wrapper">
+                    <div class="nav-logo-circle">
+                        <a href="index.html"><img src="images/logo-new.png" alt="Shivolution Logo"></a>
+                    </div>
+                </div>
+                <span class="nav-founder-name">SUMIT<sup>™</sup></span>
+            </div>
+            <div class="nav-menu-center">
+                <ul id="navMenu">
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html" class="active">ABOUT</a></li>
+                    <li><a href="services.html">SERVICES</a></li>
+                    <li><a href="gallery.html">GALLERY</a></li>
+                    <li><a href="blogs.html">BLOGS</a></li>
+                    <li><a href="products.html">PRODUCTS</a></li>
+                    <li><a href="projects.html">PROJECTS</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+            <button class="nav-toggle" onclick="toggleNav()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content" data-aos="fade-up">
+                <h1>About <span class="highlight">Shivolution Private Limited</span></h1>
+                <p>Transforming energy consumption through clean, efficient, and sustainable solar power solutions</p>
+            </div>
+        </div>
+    </section>
+
+<!-- ===== COMPANY HISTORY ===== -->
+<section>
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Company History</h2>
+        <p class="section-subtitle" data-aos="fade-up">Our Journey and Foundation</p>
+        <div class="row g-4">
+            <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
+                <div class="mission-card">
+                    <p style="font-size:1.15rem;line-height:2;text-align:left;max-width:1000px;margin:0 auto;">
+                        Company's name is <strong>Shivolution Private Limited</strong>. The year of establishment is 2025. The date of establishment is <strong>December 17, 2025</strong>. The founder of the company is <strong>MR. SUMIT</strong>, and there are two directors in the company. The first director is MR. SUMIT, who is also the founder of the company, and the second director is <strong>MRS. SUSHILA DEVI</strong>.
+                        <br><br>
+                        The objective of the company is to promote environmentally friendly, sustainable power solutions. In the energy sector, we work in manufacturing, trading, research, and services. The company's goal is to bring innovation in the energy sector on a global scale. We carry out this work in many units within the energy sector. The first unit is focused on solar energy, which includes residential, industrial, government, private, environmental, agricultural, and commercial sectors.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MISSION & VISION ===== -->
+<section>
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Our Vision & Mission</h2>
+        <p class="section-subtitle" data-aos="fade-up">Building a sustainable future through renewable energy innovation</p>
+        <div class="row g-4">
+
+            <!-- VISION -->
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                <div class="mission-card">
+                    <div class="mission-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Our Vision</h3>
+                    <p>
+                        In the energy sector, we will develop such technological innovations that will bring a revolutionary change in the energy sector and prevent environmental pollution. In the energy sector, we will establish a balance between humans and nature, which will significantly advance energy capacity from its current level and make it the best in the present energy landscape. All this work will be carried out by our company in many units and will lead a new revolution in the energy sector. Our goal is to take energy capacity to new heights, creating a clean, safe, and self-reliant future, providing better and sustainable solutions than current energy systems, while also preserving the environment. We will develop new innovations in this field. In the first unit, we will improve technologies in the solar energy sector, and this work will be carried out by our company continuously. At the pace of progress, we will advance step by step in the energy sector. Our future vision is about how we become self-reliant in the energy sector, and therefore, we will continuously advance in energy development in each of our units.
+                    </p>
+                </div>
+            </div>
+
+            <!-- MISSION -->
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                <div class="mission-card">
+                    <div class="mission-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Our Mission</h3>
+                    <p>
+                        The company mission is in the energy sector. The aim of the company is to establish a balance between humans and nature on a global level. Our mission is to innovate in the energy sector, which includes manufacturing, trading, research, and services. Our goal is to provide the best solutions in energy. We will work with transparency and trust, with inclusivity, so that energy solutions can be provided in all sectors—industrial, transport, government, agriculture, commerce, education, private, and infrastructure—so that energy is accessible. This approach will help maintain environmental balance and make human society self-reliant in the energy sector, which will yield better and positive outcomes. Our work in the energy sector is in many units. In the first unit, we will work in the solar energy sector. We will work in solar energy with complete transparency and trust. This is our commitment, and in the solar sector, we are capable of working from 1 kilowatt to 100,000 megawatts. All our products in the solar sector are reliable, stable, durable, and of high quality. We are the best in our work and products compared to all others. This is our goal.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== VALUES ===== -->
+<section>
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Values & Principles</h2>
+        <p class="section-subtitle" data-aos="fade-up">Principles that guide our commitment to excellence</p>
+        <div class="row g-4">
+
+            <!-- VALUES -->
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                <div class="mission-card">
+                    <div class="mission-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Our Values</h3>
+                    <p>
+                        In the energy sector, we maintain honesty and transparency in our work so that our customers and stakeholders can trust us. In innovation, we adopt new ideas and technology so that we can provide the best and most advanced solutions. At the same time, customer-centricity: our customers are always our priority, and their satisfaction is the center of all our efforts. In the energy sector, we pursue continuous development, while also paying attention to quality and ethics. Through solutions and innovation, our company provides better solutions.
+                    </p>
+                </div>
+            </div>
+
+            <!-- PRINCIPLES -->
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                <div class="mission-card">
+                    <div class="mission-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3>Our Principles</h3>
+                    <p>
+                        The principle is that in our company, in the energy sector, honesty, transparency, and respect are given the highest priority. We uphold integrity and trust in every action. We interact with our customers, employees, and society with transparency and respectful behavior. We encourage innovation, believe in continuous development, and strive to make a positive impact for all our stakeholders.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- ===== SERVICES ===== -->
+    <section>
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Our Services</h2>
+            <p class="section-subtitle" data-aos="fade-up">Comprehensive solar energy solutions for every need</p>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="service-card-grid">
+                        <div class="service-icon"><i class="fas fa-industry"></i></div>
+                        <h4>Manufacturing & Trading</h4>
+                        <p>We manufacture and trade high-quality solar products that ensure long-term performance and reliability</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="service-card-grid">
+                        <div class="service-icon"><i class="fas fa-tools"></i></div>
+                        <h4>Installation Services</h4>
+                        <p>Professional solar system installation services for homes, industries, and commercial spaces</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="service-card-grid">
+                        <div class="service-icon"><i class="fas fa-cog"></i></div>
+                        <h4>Maintenance & Support</h4>
+                        <p>Comprehensive maintenance and technical support services to ensure optimal system performance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- ===== TEAM MEMBERS ===== -->
+<section class="team-section">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Our Team</h2>
+        <p class="section-subtitle" data-aos="fade-up">Leadership driving innovation and excellence</p>
+
+        <!-- Team Description Text -->
+        <div class="row mb-5">
+            <div class="col-lg-12" data-aos="fade-up" data-aos-delay="100">
+                <div class="team-text-card">
+                    <p>
+                        In the team members, our team has over <strong>500 members</strong> working in the energy sector, most of whom work at various locations in the solar energy sector. Our company supports and respects its members. We have created an environment where each member gets the opportunity to learn and grow. We encourage members to adopt new ideas and find innovative solutions. We provide opportunities for development and training. In clear communication, we maintain open and transparent dialogue so that every member has the chance to express themselves. We work with inspiration and respect, and we tackle challenges together in solving problems. We prioritize ethics and transparency, provide opportunities for growth and training, set clear goals and focus on results, and we take care of each member's physical and mental well-being so that every member remains healthy and energetic. We are always ready to collaborate with other organizations and always eager to build a strong network.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Founder & Director Image Cards -->
+        <div class="row g-4 justify-content-center">
+
+            <!-- FOUNDER -->
+            <div class="col-lg-6 col-md-6" data-aos="fade-right" data-aos-delay="200">
+                <div class="team-member-card">
+                    <div class="team-member-img">
+                        <img src="images/founder.jpg" alt="Mr. Sumit - Founder & Director">
+                    </div>
+                    <h3>Mr. Sumit</h3>
+                    <p class="position">Founder & Director</p>
+                    <p>Leading the vision of transforming India's energy landscape through innovative solar solutions and sustainable practices. Mr. Sumit founded Shivolution Private Limited on 17th December 2025 with the objective of bringing innovation in the energy sector on a global scale.</p>
+                </div>
+            </div>
+
+            <!-- DIRECTOR -->
+            <div class="col-lg-6 col-md-6" data-aos="fade-left" data-aos-delay="300">
+                <div class="team-member-card">
+                    <div class="team-member-img">
+                        <img src="images/director.jpg" alt="Mrs. Sushila Devi - Director">
+                    </div>
+                    <h3>Mrs. Sushila Devi</h3>
+                    <p class="position">Director</p>
+                    <p>Driving operational excellence and strategic growth initiatives to make solar energy accessible to all. Mrs. Sushila Devi serves as a key Director of Shivolution Private Limited, contributing to the company's mission of promoting environmentally friendly and sustainable power solutions.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- ===== STATS ===== -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in">
+                    <div class="stat-box">
+                        <i class="fas fa-solar-panel"></i>
+                        <div class="counter" data-target="500">0</div>
+                        <p>Solar Installations</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="stat-box">
+                        <i class="fas fa-project-diagram"></i>
+                        <div class="counter" data-target="250">0</div>
+                        <p>Projects Completed</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="stat-box">
+                        <i class="fas fa-smile"></i>
+                        <div class="counter" data-target="1000">0</div>
+                        <p>Happy Clients</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="stat-box">
+                        <i class="fas fa-leaf"></i>
+                        <div class="counter" data-target="10000">0</div>
+                        <p>Tons CO₂ Reduced</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo"><img src="images/logo-new.png" alt="Shivolution"><span>SHIVOLUTION</span></div>
+                <p>Shivolution Private Limited is committed to transforming energy consumption through clean, efficient, and sustainable solar power solutions for a better tomorrow.</p>
+                <div class="social-icons">
+                    <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
+                    <div class="social-icon"><i class="fab fa-twitter"></i></div>
+                    <div class="social-icon"><i class="fab fa-linkedin-in"></i></div>
+                    <div class="social-icon"><i class="fab fa-instagram"></i></div>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href="products.html"><i class="fas fa-chevron-right"></i> Products</a></li>
+                    <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Projects</a></li>
+                    <li><a href="blogs.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Blog Categories</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-solar-panel"></i> Solar Basics</a></li>
+                    <li><a href="#"><i class="fas fa-piggy-bank"></i> Savings & ROI</a></li>
+                    <li><a href="#"><i class="fas fa-microchip"></i> Technology</a></li>
+                    <li><a href="#"><i class="fas fa-seedling"></i> Agriculture</a></li>
+                    <li><a href="#"><i class="fas fa-landmark"></i> Govt Schemes</a></li>
+                    <li><a href="#"><i class="fas fa-lightbulb"></i> Tips & Tricks</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe for weekly solar insights, tips, and energy news!</p>
+                <form class="newsletter-form" onsubmit="handleNL(event)">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Shivolution Private Limited. All Rights Reserved.</p>
+            <p>Developed by: <a href="https://maharishidigitalhub.com" target="_blank">Maharishi Digital Hub</a></p>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+
+        const navbar = document.getElementById('navbar');
+        const topLogoSection = document.getElementById('topLogoSection');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 100) {
+                navbar.classList.add('scrolled');
+                if (topLogoSection) topLogoSection.style.display = 'none';
+            } else {
+                navbar.classList.remove('scrolled');
+                if (topLogoSection) topLogoSection.style.display = 'flex';
+            }
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+
+        const searchData = [
+            { title: 'Solar Products', desc: 'Advanced solar products & solutions', icon: 'fa-solar-panel', url: 'products.html' },
+            { title: 'Solar Batteries', desc: 'Lithium & Lead storage systems', icon: 'fa-battery-full', url: 'products.html' },
+            { title: 'Solar Lighting', desc: 'Home & street lighting solutions', icon: 'fa-lightbulb', url: 'products.html' },
+            { title: 'Solar Installation', desc: 'Professional installation services', icon: 'fa-tools', url: 'services.html' },
+            { title: 'Manufacturing & Trading', desc: 'High-quality solar products', icon: 'fa-industry', url: 'services.html' },
+            { title: 'Home', desc: 'Go to homepage', icon: 'fa-home', url: 'index.html' },
+            { title: 'About Us', desc: 'Learn about Shivolution', icon: 'fa-info-circle', url: 'about.html' },
+            { title: 'Services', desc: 'View our services', icon: 'fa-concierge-bell', url: 'services.html' },
+            { title: 'Contact', desc: 'Get in touch', icon: 'fa-envelope', url: 'contact.html' },
+            { title: 'Products', desc: 'View our products', icon: 'fa-box', url: 'products.html' },
+            { title: 'Gallery', desc: 'View our work', icon: 'fa-images', url: 'gallery.html' },
+            { title: 'Phone Number', desc: '+91-9286100737', icon: 'fa-phone', url: 'contact.html' },
+            { title: 'Email', desc: 'shivolutionprivatelimited@gmail.com', icon: 'fa-envelope', url: 'contact.html' },
+            { title: 'Address', desc: 'Baghpat, Uttar Pradesh', icon: 'fa-map-marker-alt', url: 'contact.html' },
+        ];
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            if (query === '') { searchResults.classList.remove('active'); return; }
+            const filtered = searchData.filter(item =>
+                item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query)
+            );
+            if (filtered.length > 0) {
+                searchResults.innerHTML = filtered.map(item => `
+                    <div class="search-result-item" onclick="window.location.href='${item.url}'">
+                        <i class="fas ${item.icon} search-result-icon"></i>
+                        <div class="search-result-content">
+                            <div class="search-result-title">${item.title}</div>
+                            <div class="search-result-desc">${item.desc}</div>
+                        </div>
+                    </div>
+                `).join('');
+                searchResults.classList.add('active');
+            } else {
+                searchResults.innerHTML = '<div class="no-results">No results found</div>';
+                searchResults.classList.add('active');
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target))
+                searchResults.classList.remove('active');
+        });
+
+        function toggleNav() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        const counters = document.querySelectorAll('.counter');
+        const animateCounter = (counter) => {
+            const target = +counter.getAttribute('data-target');
+            const increment = target / 200;
+            let current = 0;
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) { counter.textContent = Math.ceil(current); setTimeout(updateCounter, 1); }
+                else { counter.textContent = target; }
+            };
+            updateCounter();
+        };
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { animateCounter(entry.target); counterObserver.unobserve(entry.target); } });
+        }, { threshold: 0.5 });
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing to our newsletter!');
+            e.target.reset();
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            const navMenu = document.getElementById('navMenu');
+            const navToggle = document.querySelector('.nav-toggle');
+            if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && !navToggle.contains(e.target))
+                navMenu.classList.remove('active');
+        });
+
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && ['c','u','s','p'].includes(e.key.toLowerCase())) e.preventDefault();
+            if (e.key === 'F12') e.preventDefault();
+        });
+        document.addEventListener('dragstart', e => e.preventDefault());
+        document.querySelectorAll('img,video').forEach(el => el.setAttribute('draggable','false'));
+    </script>
+</body>
+</html>

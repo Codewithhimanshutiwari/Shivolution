@@ -1,0 +1,3 @@
+# admin/.htaccess  —  Disable directory listing
+Options -Indexes
+ServerSignature Off

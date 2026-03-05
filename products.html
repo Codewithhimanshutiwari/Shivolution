@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Shivolution Solar Energy Solutions</title>
+    <meta name="description" content="Explore our comprehensive range of solar products including panels, batteries, inverters, lighting, EV solutions, water solutions and more.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="shortcut icon" href="images/logo-new.png" type="image/png">
+    <style>
+        :host,:root{scroll-behavior:smooth;overflow-x:hidden}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;overflow-x:hidden;background:#000;color:#fff}
+        .cosmic-background{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;background:radial-gradient(ellipse at center,#2a2a2a 0%,#1a1a1a 70%,#000 100%);overflow:hidden}
+        .milky-way{position:fixed;top:0;left:0;width:100vw;height:100vh;background-image:url('images/hero.png');background-size:cover;background-position:center center;background-repeat:no-repeat;background-attachment:fixed;opacity:0.6;filter:brightness(0.7);z-index:-1}
+        .stars-layer{position:fixed;top:0;left:0;width:100vw;height:100vh;background-image:radial-gradient(2px 2px at 20% 30%,white,transparent),radial-gradient(2px 2px at 60% 70%,white,transparent),radial-gradient(1px 1px at 50% 50%,white,transparent),radial-gradient(1px 1px at 80% 10%,white,transparent),radial-gradient(2px 2px at 90% 60%,white,transparent),radial-gradient(1px 1px at 33% 50%,white,transparent),radial-gradient(1px 1px at 66% 30%,white,transparent);background-repeat:repeat;background-size:250px 250px;animation:twinkle 4s ease-in-out infinite;z-index:-1}
+        @keyframes twinkle{0%,100%{opacity:0.5}50%{opacity:1}}
+        .search-bar-container{background:transparent;padding:15px 0;position:relative;z-index:100}
+        .search-wrapper{max-width:600px;margin:0 auto;padding:0 20px;position:relative}
+        .search-box{width:100%;background:transparent;border:2px solid rgba(150,150,150,0.3);border-radius:50px;padding:12px 50px 12px 20px;color:#fff;font-size:15px;transition:all 0.3s}
+        .search-box:focus{outline:none;border-color:#999;background:rgba(150,150,150,0.2);box-shadow:0 0 20px rgba(150,150,150,0.4)}
+        .search-box::placeholder{color:rgba(255,255,255,0.5)}
+        .search-results{position:absolute;top:100%;left:20px;right:20px;background:rgba(40,40,40,0.95);color:#fff;backdrop-filter:blur(20px);border:1px solid rgba(150,150,150,0.3);border-radius:15px;margin-top:10px;max-height:300px;overflow-y:auto;display:none;z-index:1001}
+        .search-results.active{display:block}
+        .search-result-item{padding:15px 20px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:15px}
+        .search-result-item:hover{background:rgba(150,150,150,0.2);padding-left:25px}
+        .search-result-icon{color:#999;font-size:18px;min-width:20px}
+        .search-result-content{flex:1}
+        .search-result-title{color:#fff;font-weight:600;font-size:14px;margin-bottom:3px}
+        .search-result-desc{color:rgba(255,255,255,0.6);font-size:12px}
+        .no-results{padding:20px;text-align:center;color:rgba(255,255,255,0.6);font-size:14px}
+        .top-logo-section{padding:40px 20px;display:flex;justify-content:center;align-items:center;min-height:200px}
+        .top-logo{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:100%;max-width:600px;margin:0 auto}
+        .top-logo-wrapper{position:relative;width:180px;height:180px;flex-shrink:0}
+        .top-logo-circle{width:180px;height:180px;border-radius:50%;overflow:hidden;position:relative;z-index:2}
+        .top-logo-circle img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+        .founder-name-section{text-align:center}
+        .founder-label{font-size:14px;color:#fff;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;font-weight:700}
+        .nav-menu{background:transparent;padding:15px 0;position:relative;z-index:999;transition:all 0.3s ease}
+        .nav-menu.scrolled{position:fixed;top:0;left:0;right:0;background:transparent}
+        .nav-container{max-width:1400px;margin:0 auto;padding:0 20px;display:flex;justify-content:center;align-items:center;position:relative}
+        .nav-menu.scrolled .nav-container{justify-content:space-between}
+        .nav-logo{display:none;align-items:center;gap:12px}
+        .nav-menu.scrolled .nav-logo{display:flex}
+        .nav-logo-wrapper{width:70px;height:70px;flex-shrink:0}
+        .nav-logo-circle img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+        .nav-founder-name{font-size:16px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,0.85)}
+        .nav-founder-name sup{font-size:10px}
+        .nav-menu-center{flex:1;justify-content:center}
+        .nav-menu.scrolled .nav-menu-center{flex:0}
+        .nav-toggle{display:none;background:transparent;border:2px solid rgba(255,255,255,0.4);color:#fff;font-size:22px;padding:4px 13px;border-radius:5px;cursor:pointer;transition:all 0.3s}
+        .nav-toggle:hover{background:rgba(255,255,255,0.1);border-color:#fff}
+        .nav-menu ul{list-style:none;display:flex;justify-content:center;gap:45px;margin:0;padding:0}
+        .nav-menu a{color:#fff;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:all 0.3s;position:relative}
+        .nav-menu a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:linear-gradient(90deg,#fff,#999);transition:width 0.3s}
+        .nav-menu a:hover::after,.nav-menu a.active::after{width:100%}
+        .nav-menu a:hover{color:#fff;text-shadow:0 0 15px rgba(255,255,255,0.6)}
+        @media(max-width:992px){
+            .nav-container{justify-content:center}.nav-menu{padding:0 !important}
+            .nav-menu.scrolled .nav-toggle{display:block}
+            .nav-menu ul{position:absolute;top:100%;left:0;right:0;background:rgba(10,10,10,0.97);backdrop-filter:blur(30px);flex-direction:column;gap:0;max-height:0;overflow:hidden;transition:max-height 0.5s;padding:0;border-top:1px solid rgba(255,255,255,0.12);margin-top:12px}
+            .nav-menu ul.active{max-height:500px;padding:20px 0}
+            .nav-menu li{padding:10px 0;text-align:center}
+            .top-logo-section{padding:30px 15px;min-height:180px}
+            .top-logo-wrapper{width:150px;height:150px}
+            .top-logo-circle{width:150px;height:150px}
+        }
+        @media(max-width:768px){
+            .search-box{font-size:14px;padding:10px 45px 10px 15px}
+            .top-logo-wrapper{width:130px;height:130px}
+            .top-logo-circle{width:130px;height:130px}
+            .footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+        }
+        @media(max-width:576px){
+            .top-logo-wrapper{width:110px;height:110px}
+            .top-logo-circle{width:110px;height:110px;border:3px solid rgba(150,150,150,0.5)}
+            .founder-label{font-size:11px;letter-spacing:1.5px}
+        }
+
+        /* HERO */
+        .products-hero{min-height:50vh;display:flex;align-items:center;justify-content:center;position:relative;padding:20px 0}
+        .products-hero-content{text-align:center;z-index:2}
+        .products-hero h1{font-size:3.5rem;font-weight:800;margin-bottom:1rem;text-shadow:0 0 30px rgba(150,150,150,0.6)}
+        .products-hero .highlight{background:linear-gradient(135deg,#999,#666);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .products-hero p{font-size:1.3rem;color:rgba(255,255,255,0.8);max-width:900px;margin:0 auto;line-height:1.8}
+        section{padding:20px 0;position:relative}
+        .section-title{font-size:2.8rem;font-weight:700;text-align:center;margin-bottom:1rem;text-shadow:0 0 20px rgba(150,150,150,0.5)}
+        .section-subtitle{text-align:center;font-size:1.2rem;color:rgba(255,255,255,0.7);margin-bottom:4rem}
+
+        /* PRODUCT CARD */
+        .product-card{background:rgba(60,60,60,0.4);backdrop-filter:blur(10px);border-radius:20px;border:1px solid rgba(150,150,150,0.3);transition:all 0.4s;height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column}
+        .product-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(150,150,150,0.1) 0%,transparent 70%);transform:scale(0);transition:transform 0.6s}
+        .product-card:hover::before{transform:scale(1)}
+        .product-card:hover{transform:translateY(-10px);box-shadow:0 20px 60px rgba(150,150,150,0.4);border-color:#999}
+        .product-image{width:100%;height:220px;overflow:hidden;border-radius:20px 20px 0 0;position:relative;flex-shrink:0}
+        .product-image img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+        .product-card:hover .product-image img{transform:scale(1.08)}
+        .product-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,0.5) 100%)}
+        .product-card-footer{padding:18px 20px 22px;display:flex;flex-direction:column;align-items:center;gap:14px;flex:1;justify-content:space-between}
+        .product-card-name{font-size:1.05rem;font-weight:700;text-align:center;background:linear-gradient(135deg,#bbb,#888);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.4}
+        .btn-view-details{display:inline-flex;align-items:center;gap:8px;padding:9px 22px;background:linear-gradient(135deg,#777,#444);color:#fff;border:none;border-radius:25px;font-size:0.85rem;font-weight:600;letter-spacing:0.5px;cursor:pointer;transition:all 0.3s;text-transform:uppercase;white-space:nowrap}
+        .btn-view-details:hover{background:linear-gradient(135deg,#aaa,#777);transform:translateY(-2px);box-shadow:0 8px 25px rgba(150,150,150,0.5)}
+        .btn-view-details i{font-size:0.78rem;transition:transform 0.3s}
+        .btn-view-details:hover i{transform:translateX(3px)}
+        /* No-image fallback */
+        .product-img-fb{width:100%;height:220px;border-radius:20px 20px 0 0;background:linear-gradient(135deg,#1a1a1a,#0d0d0d);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .product-img-fb i{font-size:3rem;color:rgba(255,255,255,0.2)}
+
+        /* LIGHTBOX */
+        .lightbox-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);backdrop-filter:blur(14px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.35s ease}
+        .lightbox-overlay.active{opacity:1;pointer-events:all}
+        .lightbox-modal{background:rgba(20,20,20,0.98);border:1px solid rgba(150,150,150,0.3);border-radius:24px;width:100%;max-width:1000px;max-height:90vh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;position:relative;transform:scale(0.88) translateY(24px);transition:transform 0.35s ease;box-shadow:0 40px 120px rgba(0,0,0,0.9),0 0 60px rgba(150,150,150,0.08)}
+        .lightbox-overlay.active .lightbox-modal{transform:scale(1) translateY(0)}
+        .lightbox-close{position:absolute;top:16px;right:18px;background:rgba(100,100,100,0.3);border:1px solid rgba(150,150,150,0.4);color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:all 0.3s;z-index:10}
+        .lightbox-close:hover{background:rgba(200,200,200,0.25);transform:rotate(90deg)}
+        .lightbox-image-side{position:relative;overflow:hidden;border-radius:24px 0 0 24px;min-height:420px;background:#111}
+        .lightbox-image-side img{width:100%;height:100%;object-fit:cover;display:block}
+        .lightbox-image-gradient{position:absolute;bottom:0;left:0;right:0;height:45%;background:linear-gradient(to top,rgba(0,0,0,0.75),transparent)}
+        .lightbox-badge{position:absolute;top:20px;left:20px;padding:6px 16px;background:linear-gradient(135deg,#999,#666);border-radius:20px;font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+        .lightbox-info-side{padding:38px 34px 34px;overflow-y:auto;max-height:90vh}
+        .lightbox-info-side::-webkit-scrollbar{width:4px}
+        .lightbox-info-side::-webkit-scrollbar-track{background:rgba(255,255,255,0.04);border-radius:3px}
+        .lightbox-info-side::-webkit-scrollbar-thumb{background:rgba(150,150,150,0.35);border-radius:3px}
+        .lightbox-title{font-size:1.55rem;font-weight:800;margin-bottom:14px;background:linear-gradient(135deg,#ddd,#888);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.3}
+        .lightbox-description{color:rgba(255,255,255,0.72);line-height:1.8;font-size:0.93rem;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid rgba(150,150,150,0.15)}
+        .lightbox-section-label{font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#777;margin-bottom:11px}
+        .lightbox-features{list-style:none;padding:0;margin:0 0 22px}
+        .lightbox-features li{padding:8px 0;border-bottom:1px solid rgba(150,150,150,0.08);color:rgba(255,255,255,0.8);display:flex;align-items:center;gap:10px;font-size:0.89rem}
+        .lightbox-features li:last-child{border-bottom:none}
+        .lightbox-features li::before{content:'✓';color:#888;font-weight:bold;font-size:1rem;flex-shrink:0}
+        .lightbox-specs{background:rgba(150,150,150,0.07);border:1px solid rgba(150,150,150,0.14);padding:18px;border-radius:12px}
+        .lightbox-specs h4{font-size:0.82rem;font-weight:700;color:#777;margin-bottom:13px;text-transform:uppercase;letter-spacing:1.5px}
+        .spec-item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(150,150,150,0.1);font-size:0.87rem}
+        .spec-item:last-child{border-bottom:none}
+        .spec-label{font-weight:600;color:rgba(255,255,255,0.48)}
+        .spec-value{color:#fff;text-align:right;font-weight:500}
+        @media(max-width:768px){
+            .lightbox-modal{grid-template-columns:1fr;max-height:95vh}
+            .lightbox-image-side{min-height:220px;border-radius:24px 24px 0 0}
+            .lightbox-info-side{padding:24px 20px 20px;max-height:62vh}
+            .lightbox-title{font-size:1.25rem}
+        }
+
+        /* LOADING */
+        .products-loading{text-align:center;padding:80px 20px;color:rgba(255,255,255,0.5)}
+        .products-loading i{font-size:3rem;display:block;margin-bottom:16px;animation:spin 1s linear infinite;color:#888}
+        .products-error{text-align:center;padding:60px 20px;color:rgba(255,100,100,0.7)}
+        .products-error i{font-size:3rem;display:block;margin-bottom:16px;color:#f87171}
+        @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        /* Alternating section backgrounds */
+        .sec-alt{background:rgba(30,30,30,0.3)}
+        /* Force visibility for dynamically rendered products */
+        #productSectionsContainer .col-lg-4,
+        #productSectionsContainer .col-md-6,
+        #productSectionsContainer .product-card,
+        #productSectionsContainer .product-img-fb,
+        #productSectionsContainer .product-image,
+        #productSectionsContainer .product-card-footer,
+        #productSectionsContainer .section-title,
+        #productSectionsContainer .section-subtitle{
+            opacity:1 !important;
+            transform:none !important;
+            visibility:visible !important;
+        }
+        @keyframes cardIn{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+        .prod-anim{animation:cardIn 0.4s ease forwards}
+
+        /* FOOTER */
+        footer{background:transparent;padding:20px;position:relative;margin-top:40px}
+        .footer-container{max-width:1400px;margin:0 auto}
+        .footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:40px;margin-bottom:40px}
+        .footer-section h3{font-size:20px;font-weight:700;color:#999;margin-bottom:15px;text-shadow:0 0 10px rgba(150,150,150,0.5)}
+        .footer-section p{font-size:14px;color:#fff;line-height:1.8;margin-bottom:12px}
+        .footer-logo{display:flex;align-items:center;gap:15px;margin-bottom:20px}
+        .footer-logo img{width:50px;height:50px;border-radius:50%;border:2px solid rgba(150,150,150,0.5)}
+        .footer-logo span{font-size:20px;font-weight:700;background:linear-gradient(135deg,#999,#666);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .footer-links{list-style:none;padding:0}
+        .footer-links li{margin-bottom:10px}
+        .footer-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px}
+        .footer-links a:hover{color:#999;padding-left:10px}
+        .footer-links a i{font-size:10px}
+        .social-icons{display:flex;gap:15px;margin-top:20px}
+        .social-icon{width:40px;height:40px;background:rgba(150,150,150,0.2);border:1px solid rgba(150,150,150,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s}
+        .social-icon:hover{background:rgba(150,150,150,0.4);border-color:#999;transform:translateY(-5px)}
+        .social-icon i{color:#fff;font-size:18px}
+        .newsletter-form input{width:100%;background:rgba(150,150,150,0.1);border:1px solid rgba(150,150,150,0.3);color:#fff;padding:12px;border-radius:8px;margin-bottom:10px;font-size:14px}
+        .newsletter-form input:focus{outline:none;border-color:#999;background:rgba(150,150,150,0.2)}
+        .newsletter-form input::placeholder{color:rgba(255,255,255,0.5)}
+        .newsletter-btn{width:100%;background:linear-gradient(135deg,#999,#666);color:#fff;padding:12px;border:none;border-radius:8px;font-weight:700;cursor:pointer;transition:all 0.3s;font-size:14px}
+        .newsletter-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(150,150,150,0.5)}
+        .footer-bottom{text-align:center;padding-top:30px;border-top:1px solid rgba(150,150,150,0.2)}
+        .footer-bottom p{color:rgba(255,255,255,0.5);font-size:13px;margin:10px 0}
+        .footer-bottom a{color:#999;text-decoration:none;font-weight:600;transition:all 0.3s}
+        .footer-bottom a:hover{color:#fff}
+        @media(max-width:992px){.products-hero h1{font-size:2.5rem}.section-title{font-size:2rem}section{padding:20px 20px}}
+        @media(max-width:768px){.products-hero h1{font-size:2rem}.products-hero p{font-size:1.1rem}}
+        @media(max-width:576px){.products-hero h1{font-size:1.6rem}.section-title{font-size:1.5rem}}
+    </style>
+</head>
+<body>
+<div class="cosmic-background"><div class="milky-way"></div><div class="stars-layer"></div></div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightboxOnOverlay(event)">
+    <div class="lightbox-modal" id="lightboxModal">
+        <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+        <div class="lightbox-image-side" id="lbImageSide">
+            <img id="lbImage" src="" alt="">
+            <div class="lightbox-image-gradient"></div>
+            <span class="lightbox-badge" id="lbBadge"></span>
+        </div>
+        <div class="lightbox-info-side">
+            <h2 class="lightbox-title" id="lbTitle"></h2>
+            <p class="lightbox-description" id="lbDescription"></p>
+            <div class="lightbox-section-label">Key Features</div>
+            <ul class="lightbox-features" id="lbFeatures"></ul>
+            <div class="lightbox-specs">
+                <h4>Technical Specifications</h4>
+                <div id="lbSpecs"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search -->
+<div class="search-bar-container">
+    <div class="search-wrapper">
+        <input type="text" class="search-box" id="searchInput" placeholder="Search for solar products, services, projects..." autocomplete="off">
+        <i class="fas fa-search" style="position:absolute;right:35px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.7);font-size:18px;pointer-events:none"></i>
+        <div class="search-results" id="searchResults"></div>
+    </div>
+</div>
+
+    <!-- Top Logo Section -->
+    <div class="top-logo-section" id="topLogoSection">
+        <div class="top-logo">
+            <div class="top-logo-wrapper">
+                <div class="top-logo-circle">
+                    <img src="images/logo-new.png" alt="Shivolution Private Limited">
+                </div>
+            </div>
+            <div class="founder-name-section">
+                <div class="founder-label">SUMIT</div>
+            </div>
+        </div>
+    </div>
+
+<!-- Navigation -->
+<nav class="nav-menu" id="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <div class="nav-logo-wrapper"><div class="nav-logo-circle"><a href="index.html"><img src="images/logo-new.png" alt="Shivolution Logo"></a></div></div>
+            <span class="nav-founder-name">SUMIT<sup>™</sup></span>
+        </div>
+        <div class="nav-menu-center">
+            <ul id="navMenu">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="services.html">SERVICES</a></li>
+                <li><a href="gallery.html">GALLERY</a></li>
+                <li><a href="blogs.html">BLOGS</a></li>
+                <li><a href="products.html" class="active">PRODUCTS</a></li>
+                <li><a href="projects.html">PROJECTS</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </div>
+        <button class="nav-toggle" onclick="toggleNav()"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="products-hero">
+    <div class="container">
+        <div class="products-hero-content" data-aos="fade-up">
+            <h1>Our <span class="highlight">Products</span></h1>
+            <p>Comprehensive solar energy solutions tailored for every application</p>
+        </div>
+    </div>
+</section>
+
+<!-- DYNAMIC SECTIONS CONTAINER -->
+<div id="productSectionsContainer">
+    <div class="products-loading">
+        <i class="fas fa-spinner"></i>
+        <p>Products load ho rahe hain...</p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo"><img src="images/logo-new.png" alt="Shivolution"><span>SHIVOLUTION</span></div>
+                <p>Shivolution Private Limited is committed to transforming energy consumption through clean, efficient, and sustainable solar power solutions for a better tomorrow.</p>
+                <div class="social-icons">
+                    <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
+                    <div class="social-icon"><i class="fab fa-twitter"></i></div>
+                    <div class="social-icon"><i class="fab fa-linkedin-in"></i></div>
+                    <div class="social-icon"><i class="fab fa-instagram"></i></div>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href="products.html"><i class="fas fa-chevron-right"></i> Products</a></li>
+                    <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Projects</a></li>
+                    <li><a href="blogs.html"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Blog Categories</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-solar-panel"></i> Solar Basics</a></li>
+                    <li><a href="#"><i class="fas fa-piggy-bank"></i> Savings & ROI</a></li>
+                    <li><a href="#"><i class="fas fa-microchip"></i> Technology</a></li>
+                    <li><a href="#"><i class="fas fa-seedling"></i> Agriculture</a></li>
+                    <li><a href="#"><i class="fas fa-landmark"></i> Govt Schemes</a></li>
+                    <li><a href="#"><i class="fas fa-lightbulb"></i> Tips & Tricks</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe for weekly solar insights, tips, and energy news!</p>
+                <form class="newsletter-form" onsubmit="handleNL(event)">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Shivolution Private Limited. All Rights Reserved.</p>
+            <p>Developed by: <a href="https://maharishidigitalhub.com" target="_blank">Maharishi Digital Hub</a></p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:1000, once:true, offset:100, disable: function() {
+    // Only disable AOS for elements inside productSectionsContainer
+    return false;
+}});
+// Force override: productSectionsContainer ke andar sabhi AOS elements visible karo
+function fixAosVisibility() {
+    const container = document.getElementById('productSectionsContainer');
+    if (!container) return;
+    container.querySelectorAll('[data-aos]').forEach(el => {
+        el.removeAttribute('data-aos');
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+    });
+}
+
+// ── CONFIG ───────────────────────────────────────────
+const API_URL = 'api/products.php';
+
+// ── STATE ────────────────────────────────────────────
+let _allProducts = [];
+let _grouped     = {};
+let _sections    = [];
+
+// ── LOAD PRODUCTS ────────────────────────────────────
+async function loadProducts() {
+    const container = document.getElementById('productSectionsContainer');
+    container.innerHTML = '<div class="products-loading"><i class="fas fa-spinner"></i><p>Products load ho rahe hain...</p></div>';
+
+    try {
+        const res = await fetch(API_URL + '?t=' + Date.now());
+        if (!res.ok) throw new Error('Server error: HTTP ' + res.status);
+
+        const rawText = await res.text();
+
+        // PHP warnings hone pe JSON parse fail hota hai — strip karo
+        const jsonStart = rawText.indexOf('{');
+        if (jsonStart === -1) throw new Error('API ne valid JSON nahi diya. Raw: ' + rawText.substring(0, 200));
+        const cleanText = rawText.substring(jsonStart);
+
+        let data;
+        try { data = JSON.parse(cleanText); }
+        catch(e) { throw new Error('JSON parse fail: ' + cleanText.substring(0, 200)); }
+
+        console.log('API Debug:', data.debug);
+
+        if (!data.success) throw new Error(data.error || 'API returned success:false');
+
+        _allProducts = data.products || [];
+        _grouped     = data.grouped  || {};
+        _sections    = data.sections || [];
+
+        console.log('✅ Products:', _allProducts.length, '| Sections:', _sections);
+
+        if (_allProducts.length === 0) {
+            container.innerHTML = `<div class="products-error" style="padding:80px 20px;text-align:center">
+                <i class="fas fa-box-open" style="font-size:3rem;display:block;margin-bottom:16px;opacity:.3"></i>
+                <p>Koi product nahi mila.<br><small>Admin panel se products add karo ya is_active=1 check karo.</small></p>
+            </div>`;
+            return;
+        }
+
+        renderSections(container);
+    setTimeout(fixAosVisibility, 50);
+
+
+    } catch(err) {
+        console.error('❌ Products load error:', err);
+        container.innerHTML = `<div class="products-error" style="padding:80px 20px;text-align:center;color:rgba(255,100,100,.8)">
+            <i class="fas fa-exclamation-triangle" style="font-size:3rem;display:block;margin-bottom:16px"></i>
+            <p>Products load nahi hue.</p>
+            <p style="font-size:13px;opacity:.7;margin-top:8px">${err.message}</p>
+            <button onclick="loadProducts()" style="margin-top:16px;padding:10px 24px;background:#555;color:#fff;border:none;border-radius:20px;cursor:pointer;font-size:14px">
+                <i class="fas fa-redo" style="margin-right:6px"></i>Retry
+            </button>
+        </div>`;
+    }
+}
+
+// ── RENDER ALL SECTIONS ───────────────────────────────
+function renderSections(container) {
+    let html = '';
+    _sections.forEach((sec, idx) => {
+        const products = _grouped[sec] || [];
+        if (!products.length) return;
+        const altClass = idx % 2 !== 0 ? ' sec-alt' : '';
+        html += `
+        <section id="sec-${slugify(sec)}" class="${altClass}">
+            <div class="container">
+                <h2 class="section-title">${esc(sec)}</h2>
+                <p class="section-subtitle">${getSectionSubtitle(sec)}</p>
+                <div class="row g-4">
+                    ${renderProductCards(products)}
+                </div>
+            </div>
+        </section>`;
+    });
+    container.innerHTML = html;
+}
+
+// ── RENDER CARDS ──────────────────────────────────────
+function renderProductCards(products) {
+    return products.map((p, i) => {
+        const delay   = (i % 3) * 100 + 100;
+        const imgUrl  = p.image_url || '';
+        const imgHtml = imgUrl
+            ? `<div class="product-image">
+                   <img src="${esc(imgUrl)}" alt="${esc(p.name)}" loading="lazy"
+                        onerror="this.parentElement.outerHTML='<div class=\\'product-img-fb\\'><i class=\\'fas fa-solar-panel\\'></i></div>'">
+                   <div class="product-overlay"></div>
+               </div>`
+            : `<div class="product-img-fb"><i class="fas fa-solar-panel"></i></div>`;
+
+        return `
+        <div class="col-lg-4 col-md-6 prod-anim" style="animation-delay:${delay}ms">
+            <div class="product-card">
+                ${imgHtml}
+                <div class="product-card-footer">
+                    <div class="product-card-name">${esc(p.name)}</div>
+                    <button class="btn-view-details" onclick="openLightboxFromId(${p.id})">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ── LIGHTBOX ──────────────────────────────────────────
+function openLightboxFromId(id) {
+    const p = _allProducts.find(x => x.id === id);
+    if (!p) return;
+    openLightbox(p);
+}
+
+function openLightbox(p) {
+    const imgEl = document.getElementById('lbImage');
+    if (p.image_url) {
+        imgEl.src = p.image_url;
+        imgEl.alt = p.name;
+        imgEl.style.display = 'block';
+    } else {
+        imgEl.src = '';
+        imgEl.style.display = 'none';
+    }
+
+    document.getElementById('lbBadge').textContent       = p.badge || p.category || '';
+    document.getElementById('lbTitle').textContent       = p.name || '';
+    document.getElementById('lbDescription').textContent = p.description || '';
+
+    const feats = Array.isArray(p.features_array) ? p.features_array : [];
+    document.getElementById('lbFeatures').innerHTML = feats.length
+        ? feats.map(f => `<li>${esc(f)}</li>`).join('')
+        : '<li>Details available on request</li>';
+
+    const specs = Array.isArray(p.specs_array) ? p.specs_array : [];
+    document.getElementById('lbSpecs').innerHTML = specs.length
+        ? specs.map(s => `<div class="spec-item"><span class="spec-label">${esc(s[0])}:</span><span class="spec-value">${esc(s[1])}</span></div>`).join('')
+        : '<div class="spec-item"><span class="spec-label">Details</span><span class="spec-value">On Request</span></div>';
+
+    document.getElementById('lightboxOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+    document.getElementById('lightboxOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+}
+function closeLightboxOnOverlay(e) {
+    if (e.target === document.getElementById('lightboxOverlay')) closeLightbox();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// ── SECTION SUBTITLES ─────────────────────────────────
+const SUBTITLES = {
+    'Solar Home Products':           'Complete solar solutions for residential applications',
+    'Solar Equipment':               'Advanced solar equipment components and accessories',
+    'Solar Water Solutions':         'Comprehensive water management powered by solar energy',
+    'Solar Security Systems':        'Advanced solar-powered security and surveillance solutions',
+    'EV Vehicles Solutions':         'Solar-powered electric vehicle products and charging solutions',
+    'Solar Air Solutions':           'Clean air and cooling technology powered by solar energy',
+    'Solar Power Kits':              'Ready-to-install complete solar power packages for every need',
+    'Solar Smart Kits':              'Intelligent IoT-enabled solar kits with automation and remote control',
+    'Solar Lights Solutions':        'Innovative solar lighting for homes, streets, farms and cities',
+    'Solar Power Storages':          'Advanced energy storage systems for reliable solar power backup',
+    'Solar Power Kitchen Appliances':'Energy-efficient solar-powered appliances for modern kitchens',
+    'Solar Farming & Agriculture':   'Sustainable farming solutions powered by solar energy',
+    'Other':                         'Additional solar energy products and solutions',
+};
+function getSectionSubtitle(sec) {
+    return SUBTITLES[sec] || 'Solar-powered solutions for ' + esc(sec);
+}
+
+// ── HELPERS ───────────────────────────────────────────
+function esc(str) {
+    return String(str || '')
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+function slugify(str) {
+    return String(str||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+}
+
+// ── NAV ───────────────────────────────────────────────
+const navbar         = document.getElementById('navbar');
+const topLogoSection = document.getElementById('topLogoSection');
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 100) {
+        navbar.classList.add('scrolled');
+        if (topLogoSection) topLogoSection.style.display = 'none';
+    } else {
+        navbar.classList.remove('scrolled');
+        if (topLogoSection) topLogoSection.style.display = 'flex';
+    }
+});
+function toggleNav() { document.getElementById('navMenu').classList.toggle('active'); }
+
+// ── SEARCH ────────────────────────────────────────────
+const searchData = [
+    {title:'Solar Systems',       desc:'On-Grid, Off-Grid, Hybrid',        icon:'fa-solar-panel',     url:'products.html'},
+    {title:'Solar Equipment',     desc:'Inverters, Structures, Cables',     icon:'fa-tools',           url:'products.html'},
+    {title:'Solar Batteries',     desc:'Lithium, Lead Acid, Deep Cycle',   icon:'fa-battery-full',    url:'products.html'},
+    {title:'Solar Lighting',      desc:'Home, Street, Farm, Smart City',    icon:'fa-lightbulb',       url:'products.html'},
+    {title:'Solar Water',         desc:'Pumps, heaters, purifiers',         icon:'fa-tint',            url:'products.html'},
+    {title:'Solar Security',      desc:'CCTV, Smart Fencing, Alarms',       icon:'fa-shield-alt',      url:'products.html'},
+    {title:'Solar Air Solutions', desc:'Air Purifiers, ACs, Ventilation',  icon:'fa-wind',            url:'products.html'},
+    {title:'Solar EV Solutions',  desc:'EV charging, batteries, motors',    icon:'fa-charging-station',url:'products.html'},
+    {title:'Solar Power Kits',    desc:'Home, Commercial, Farm kits',       icon:'fa-box',             url:'products.html'},
+    {title:'Solar Smart Kits',    desc:'IoT enabled smart solar kits',      icon:'fa-microchip',       url:'products.html'},
+    {title:'Solar Farming',       desc:'Pumps, drip, cold storage, kits',   icon:'fa-seedling',        url:'products.html'},
+    {title:'Home',                desc:'Go to homepage',                    icon:'fa-home',            url:'index.html'},
+    {title:'About Us',            desc:'Learn about Shivolution',           icon:'fa-info-circle',     url:'about.html'},
+    {title:'Services',            desc:'View our services',                 icon:'fa-concierge-bell',  url:'services.html'},
+    {title:'Contact',             desc:'Get in touch',                      icon:'fa-envelope',        url:'contact.html'},
+];
+const sInput   = document.getElementById('searchInput');
+const sResults = document.getElementById('searchResults');
+sInput.addEventListener('input', function() {
+    const q = this.value.toLowerCase().trim();
+    if (!q) { sResults.classList.remove('active'); return; }
+    const f = searchData.filter(i => i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+    sResults.innerHTML = f.length
+        ? f.map(i => `<div class="search-result-item" onclick="window.location.href='${i.url}'">
+            <i class="fas ${i.icon} search-result-icon"></i>
+            <div class="search-result-content">
+                <div class="search-result-title">${i.title}</div>
+                <div class="search-result-desc">${i.desc}</div>
+            </div></div>`).join('')
+        : '<div class="no-results">No results found</div>';
+    sResults.classList.add('active');
+});
+document.addEventListener('click', e => {
+    if (!sInput.contains(e.target) && !sResults.contains(e.target)) sResults.classList.remove('active');
+});
+
+// ── MISC ──────────────────────────────────────────────
+function handleNewsletter(e) { e.preventDefault(); alert('Thank you for subscribing!'); e.target.reset(); }
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && ['c','u','s','p'].includes(e.key.toLowerCase())) e.preventDefault();
+    if (e.key === 'F12') e.preventDefault();
+});
+document.addEventListener('dragstart', e => e.preventDefault());
+
+// ── INIT ──────────────────────────────────────────────
+loadProducts();
+</script>
+</body>
+</html>
